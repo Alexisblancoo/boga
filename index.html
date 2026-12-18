@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOGA · Ropa de hombre en Santa Cruz y Cochabamba</title>
+<meta name="description" content="BOGA: básicas de algodón pima y camisas 100% lino. No necesitas complicarte para vestir bien. Santa Cruz y Cochabamba. Agenda tu cita por WhatsApp.">
+<meta property="og:title" content="BOGA · Elegancia sin complicaciones">
+<meta property="og:description" content="Básicas de algodón pima y camisas 100% lino. Santa Cruz y Cochabamba. Agenda tu cita por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0D0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <a class="barra__logo" href="#inicio" aria-label="BOGA, inicio"><img src="img/logo-crema.png" alt="BOGA" width="116" height="36"></a>
+  <nav class="barra__nav" aria-label="Secciones">
+    <a href="#coleccion">Colección</a>
+    <a href="#materiales">Materiales</a>
+    <a href="#tienda">La tienda</a>
+  </nav>
+  <div class="barra__acciones">
+    <button class="boton boton--fino" type="button" data-cita>Agenda tu cita</button>
+    <button class="bolsa-btn" type="button" data-abrir-bolsa aria-label="Tu selección, 0 prendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="bolsa-btn__n" data-contador hidden>0</span></button>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- 1. Portada -->
+  <section class="portada" id="inicio" aria-labelledby="portada-titulo">
+    <video class="portada__video" src="img/comienzo.mp4" poster="img/caminando.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="portada__velo" aria-hidden="true"></div>
+    <div class="portada__texto">
+      <p class="sobre">Santa Cruz · Cochabamba</p>
+      <h1 id="portada-titulo">No necesitas complicarte<br><em>para vestir bien.</em></h1>
+      <p class="portada__bajada">Básicas de algodón pima y camisas 100% lino. La calidad se ve en los pequeños detalles.</p>
+      <div class="portada__acciones">
+        <button class="boton boton--crema" type="button" data-cita>Agenda tu cita</button>
+        <a class="boton boton--claro" href="#coleccion">Ver la colección</a>
+      </div>
+    </div>
+    <button class="portada__pausa" type="button" aria-pressed="false">Pausar video</button>
+  </section>
+
+  <!-- 2. Manifiesto -->
+  <section class="manifiesto" aria-labelledby="manifiesto-titulo">
+    <p class="sobre">El comienzo</p>
+    <h2 id="manifiesto-titulo">Elegancia impecable y un legado que quedará en el tiempo.</h2>
+    <p>BOGA nace para el hombre que quiere verse bien sin pensarlo demasiado: pocas prendas, muy bien hechas, que combinan entre sí y duran.</p>
+  </section>
+
+  <!-- 3. Materiales -->
+  <section class="materiales" id="materiales" aria-labelledby="materiales-titulo">
+    <header class="seccion__cabeza">
+      <p class="sobre">Materiales</p>
+      <h2 id="materiales-titulo">Telas buenísimas, <em>sin vueltas.</em></h2>
+    </header>
+    <div class="materiales__grilla">
+      <article class="material">
+        <img src="img/polo.webp" alt="Hombre con polo azul marino de algodón pima" loading="lazy" width="720" height="1280">
+        <span class="material__num">01</span>
+        <h3>Algodón pima</h3>
+        <p>Para las básicas. Fibra larga, más suave al tacto y más resistente al lavado: se ve nueva por más tiempo.</p>
+      </article>
+      <article class="material">
+        <img src="img/trabajo.webp" alt="Hombre trabajando en su laptop con polo y reloj" loading="lazy" width="720" height="1280">
+        <span class="material__num">02</span>
+        <h3>Lino 100%</h3>
+        <p>Para las camisas. Fresco para el calor de Santa Cruz y con una caída natural que no necesita esfuerzo.</p>
+      </article>
+      <article class="material">
+        <img src="img/detalle.webp" alt="Detalle de una mano sosteniendo una taza de café" loading="lazy" width="720" height="1280">
+        <span class="material__num">03</span>
+        <h3>Los pequeños detalles</h3>
+        <p>Costuras, cuellos y terminaciones cuidadas. La diferencia no se grita: se nota.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Colección -->
+  <section class="coleccion" id="coleccion" aria-labelledby="coleccion-titulo">
+    <header class="seccion__cabeza">
+      <p class="sobre">Colección</p>
+      <h2 id="coleccion-titulo">Lo esencial, <em>bien hecho.</em></h2>
+      <p class="seccion__bajada">Elige una línea y tu talla, arma tu selección y te respondemos con lo disponible.</p>
+    </header>
+    <ul class="lineas" role="list">
+      <li><button class="linea" type="button" data-linea="Básicas de algodón pima">
+        <img src="img/mesa.webp" alt="" loading="lazy" width="720" height="1280">
+        <span class="linea__texto"><span class="linea__nombre">Básicas de algodón pima</span><span class="linea__cta">Armar selección →</span></span></button></li>
+      <li><button class="linea" type="button" data-linea="Camisas 100% lino">
+        <img src="img/caminando.webp" alt="" loading="lazy" width="720" height="1280">
+        <span class="linea__texto"><span class="linea__nombre">Camisas 100% lino</span><span class="linea__cta">Armar selección →</span></span></button></li>
+      <li><button class="linea" type="button" data-linea="Pantalones y complementos">
+        <img src="img/local.webp" alt="" loading="lazy" width="480" height="440">
+        <span class="linea__texto"><span class="linea__nombre">Pantalones y complementos</span><span class="linea__cta">Armar selección →</span></span></button></li>
+    </ul>
+  </section>
+
+  <!-- 5. La cita -->
+  <section class="cita" aria-labelledby="cita-titulo">
+    <img class="cita__foto" src="img/la-cita.webp" alt="Mano con guante sosteniendo una tarjeta con el logo de BOGA" loading="lazy" width="900" height="1125">
+    <div class="cita__texto">
+      <p class="sobre">La cita</p>
+      <h2 id="cita-titulo">Más que una compra, <em>una experiencia.</em></h2>
+      <p>Reserva tu momento en la tienda: te asesoramos con calma, pruebas con tranquilidad y te vas con un guardarropa que funciona.</p>
+      <ul class="cita__incluye" role="list"><li>Atención personal y sin apuro</li><li>Asesoría de calce y combinaciones</li><li>Sin compromiso de compra</li></ul>
+      <button class="boton boton--crema" type="button" data-cita>Reservar mi cita</button>
+    </div>
+  </section>
+
+  <!-- 6. La tienda -->
+  <section class="tienda" id="tienda" aria-labelledby="tienda-titulo">
+    <div class="tienda__fotos">
+      <img src="img/local.webp" alt="Interior de la tienda BOGA con percheros y bolsa con el logo" loading="lazy" width="480" height="440">
+      <img src="img/inauguracion.webp" alt="Brindis de inauguración de BOGA" loading="lazy" width="480" height="440">
+    </div>
+    <div class="tienda__texto">
+      <p class="sobre">La tienda</p>
+      <h2 id="tienda-titulo">Visítanos.</h2>
+      <dl class="sedes">
+        <div><dt>Santa Cruz</dt><dd>Junto a Working Style</dd></div>
+        <div><dt>Cochabamba</dt><dd>Consulta la dirección por mensaje</dd></div>
+      </dl>
+      <a class="boton" data-wa="Hola BOGA, ¿me pasan la ubicación de la tienda?" href="#contacto">Pedir ubicación</a>
+    </div>
+  </section>
+
+  <!-- 7. Contacto -->
+  <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <img class="contacto__logo" src="img/logo-crema.png" alt="" width="290" height="90">
+    <h2 id="contacto-titulo">Escríbenos y te atendemos <em>personalmente.</em></h2>
+    <div class="portada__acciones">
+      <a class="boton boton--crema" data-wa="Hola BOGA, quiero más información." data-canal href="#contacto">Escribir por WhatsApp</a>
+      <a class="boton boton--claro" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener">Instagram @boga.men</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="img/logo-crema.png" alt="BOGA" width="96" height="30">
+  <p>Santa Cruz · Cochabamba</p>
+  <p class="pie__chico">© <span id="anio">2026</span> BOGA</p>
+</footer>
+
+<!-- Elegir talla de una línea -->
+<dialog class="modal" id="modal-linea" aria-labelledby="ml-titulo">
+  <form method="dialog" class="modal__caja" id="form-linea">
+    <p class="sobre">Tu selección</p>
+    <h2 id="ml-titulo" class="modal__titulo">Línea</h2>
+    <fieldset class="grupo"><legend>Talla</legend><div class="chips" data-grupo="talla">
+      <label><input type="radio" name="talla" value="S" required><span>S</span></label><label><input type="radio" name="talla" value="M"><span>M</span></label><label><input type="radio" name="talla" value="L"><span>L</span></label><label><input type="radio" name="talla" value="XL"><span>XL</span></label><label class="chip--ancho"><input type="radio" name="talla" value="No sé mi talla"><span>No sé mi talla</span></label>
+    </div></fieldset>
+    <label class="campo"><span>Color preferido <small>(opcional)</small></span><input name="color" type="text" maxlength="40" placeholder="Ej. negro, arena, el de la foto" autocomplete="off"></label>
+    <fieldset class="grupo"><legend>Cantidad</legend><div class="cantidad"><button type="button" data-menos aria-label="Una menos">−</button><output name="cant" aria-live="polite">1</output><button type="button" data-mas aria-label="Una más">+</button></div></fieldset>
+    <div class="modal__acciones"><button class="boton boton--crema" value="ok">Añadir a mi selección</button><button class="boton boton--claro" value="cancelar" formnovalidate>Cancelar</button></div>
+  </form>
+</dialog>
+
+<!-- Panel: tu selección -->
+<dialog class="panel" id="panel-bolsa" aria-labelledby="pb-titulo">
+  <div class="panel__caja">
+    <header class="panel__cabeza"><h2 id="pb-titulo">Tu selección</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+    <p class="panel__vacio" data-vacio>Todavía no elegiste nada. Mira la colección y arma tu selección: te respondemos con tallas y colores disponibles.</p>
+    <ul class="items" role="list" data-items></ul>
+    <div class="panel__pie" data-pie>
+      <fieldset class="grupo"><legend>Ciudad</legend><div class="chips"><label><input type="radio" name="ciudad" value="Santa Cruz" checked><span>Santa Cruz</span></label><label><input type="radio" name="ciudad" value="Cochabamba"><span>Cochabamba</span></label></div></fieldset>
+      <fieldset class="grupo"><legend>¿Qué prefieres?</legend><div class="chips"><label class="chip--ancho"><input type="radio" name="modo" value="Consultar disponibilidad" checked><span>Consultar disponibilidad</span></label><label class="chip--ancho"><input type="radio" name="modo" value="Probar en La Cita"><span>Probar en La Cita</span></label></div></fieldset>
+      <label class="campo"><span>Nota <small>(opcional)</small></span><textarea name="nota" rows="2" maxlength="200" placeholder="Ej. mido 1,78 m y peso 76 kg"></textarea></label>
+      <button class="boton boton--crema boton--lleno" type="button" data-enviar>Enviar por WhatsApp</button>
+      <p class="panel__ayuda" data-ayuda></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- La cita -->
+<dialog class="modal" id="modal-cita" aria-labelledby="mc-titulo">
+  <form method="dialog" class="modal__caja" id="form-cita">
+    <p class="sobre">La cita</p>
+    <h2 id="mc-titulo" class="modal__titulo">Reserva tu momento</h2>
+    <fieldset class="grupo"><legend>Ciudad</legend><div class="chips"><label><input type="radio" name="c-ciudad" value="Santa Cruz" checked><span>Santa Cruz</span></label><label><input type="radio" name="c-ciudad" value="Cochabamba"><span>Cochabamba</span></label></div></fieldset>
+    <fieldset class="grupo"><legend>¿Cuándo?</legend><div class="chips"><label><input type="radio" name="c-dia" value="hoy"><span>Hoy</span></label><label><input type="radio" name="c-dia" value="mañana" checked><span>Mañana</span></label><label class="chip--ancho"><input type="radio" name="c-dia" value="esta semana"><span>Esta semana</span></label></div></fieldset>
+    <fieldset class="grupo"><legend>Franja</legend><div class="chips"><label><input type="radio" name="c-franja" value="mañana"><span>Mañana</span></label><label><input type="radio" name="c-franja" value="tarde" checked><span>Tarde</span></label><label><input type="radio" name="c-franja" value="noche"><span>Noche</span></label></div></fieldset>
+    <div class="modal__acciones"><button class="boton boton--crema" value="ok" data-canal-cita>Pedir mi cita por WhatsApp</button><button class="boton boton--claro" value="cancelar" formnovalidate>Cancelar</button></div>
+  </form>
+</dialog>
+
+<button class="flotante" type="button" data-abrir-bolsa hidden>Tu selección (<span data-contador-f>0</span>)</button>
+<div class="aviso" role="status" aria-live="polite" data-aviso></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

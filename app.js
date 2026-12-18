@@ -1,0 +1,144 @@
+// BOGA — configuración. Cuando Mario pase su número, ponlo aquí (8 dígitos, sin 591) y todo pasa a WhatsApp.
+const TIENDA = { whatsapp: '', instagram: 'boga.men' };
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const numero = /^[67]\d{7}$/.test(TIENDA.whatsapp) ? '591' + TIENDA.whatsapp : '';
+const canal = numero ? 'WhatsApp' : 'Instagram';
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- Aviso breve ----------
+const aviso = $('[data-aviso]'); let tAviso;
+function avisar(texto) { aviso.textContent = texto; aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), 2600); }
+
+// ---------- Enviar un mensaje por el canal disponible ----------
+async function enviar(texto) {
+  if (numero) { open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener'); return; }
+  // Sin WhatsApp todavía: copiamos el mensaje y abrimos el DM de Instagram para pegarlo.
+  try { await navigator.clipboard.writeText(texto); avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram); }
+  catch { avisar('Abrimos Instagram: escríbenos tu consulta'); }
+  setTimeout(() => open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener'), 700);
+}
+
+// Enlaces simples con mensaje fijo (ubicación, contacto)
+$$('[data-wa]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); enviar(a.dataset.wa); });
+  if (a.hasAttribute('data-canal')) a.textContent = `Escribir por ${canal}`;
+});
+$('[data-enviar]').textContent = `Enviar por ${canal}`;
+$('[data-canal-cita]').textContent = `Pedir mi cita por ${canal}`;
+$('[data-ayuda]').textContent = numero ? 'Se abre WhatsApp con tu selección lista para enviar.' : 'Copiamos tu selección y abrimos el chat de Instagram de BOGA: solo pégala y envía.';
+
+// ---------- Diálogos ----------
+function abrir(d) { d.showModal(); d.classList.remove('saliendo'); }
+function cerrar(d) {
+  if (quieto.matches || !d.open) { d.close(); return; }
+  d.classList.add('saliendo'); setTimeout(() => { d.classList.remove('saliendo'); d.close(); }, 260);
+}
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) cerrar(d); }));
+$$('dialog').forEach(d => d.addEventListener('cancel', e => { e.preventDefault(); cerrar(d); }));
+
+// ---------- Tu selección (se guarda en este celular) ----------
+const CLAVE = 'boga-seleccion';
+let items = []; try { items = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch {} };
+const total = () => items.reduce((s, i) => s + i.cant, 0);
+const tallaTxt = t => /^No sé/.test(t) ? 'Necesito asesoría de talla' : 'Talla ' + t;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function pintar() {
+  const n = total();
+  $$('[data-contador]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
+  $('[data-contador-f]').textContent = n;
+  $('[data-abrir-bolsa]').setAttribute('aria-label', `Tu selección, ${n} ${n === 1 ? 'prenda' : 'prendas'}`);
+  $('[data-vacio]').hidden = n > 0; $('[data-pie]').hidden = n === 0;
+  $('[data-items]').innerHTML = items.map((it, k) => `
+    <li class="item">
+      <div><p class="item__nombre">${esc(it.linea)}</p><p class="item__det">${esc(tallaTxt(it.talla))}${it.color ? ' · ' + esc(it.color) : ''}</p></div>
+      <div class="cantidad cantidad--chica"><button type="button" data-k="${k}" data-d="-1" aria-label="Una menos de ${esc(it.linea)}">−</button><output>${it.cant}</output><button type="button" data-k="${k}" data-d="1" aria-label="Una más de ${esc(it.linea)}">+</button></div>
+      <button class="item__quitar" type="button" data-quitar="${k}">Quitar</button>
+    </li>`).join('');
+  flotante();
+}
+$('[data-items]').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.quitar !== undefined) items.splice(+b.dataset.quitar, 1);
+  else { const it = items[+b.dataset.k]; it.cant = Math.min(5, Math.max(1, it.cant + +b.dataset.d)); }
+  guardar(); pintar();
+});
+
+// Elegir talla de una línea
+const mLinea = $('#modal-linea'), fLinea = $('#form-linea'); let lineaActual = '';
+$$('[data-linea]').forEach(b => b.addEventListener('click', () => {
+  lineaActual = b.dataset.linea; $('#ml-titulo').textContent = lineaActual;
+  fLinea.reset(); fLinea.cant.value = 1; abrir(mLinea);
+}));
+fLinea.addEventListener('click', e => {
+  const d = e.target.closest('[data-mas],[data-menos]'); if (!d) return;
+  fLinea.cant.value = Math.min(5, Math.max(1, +fLinea.cant.value + (d.hasAttribute('data-mas') ? 1 : -1)));
+});
+fLinea.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.submitter?.value === 'cancelar') { cerrar(mLinea); return; }
+  if (!fLinea.reportValidity()) return;
+  const it = { linea: lineaActual, talla: fLinea.talla.value, color: fLinea.color.value.trim(), cant: +fLinea.cant.value };
+  const igual = items.find(i => i.linea === it.linea && i.talla === it.talla && i.color === it.color);
+  igual ? (igual.cant = Math.min(5, igual.cant + it.cant)) : items.push(it);
+  guardar(); pintar(); cerrar(mLinea); avisar(`Añadido: ${it.linea}`);
+  $$('.bolsa-btn').forEach(b => { b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso'); });
+});
+
+// Panel
+const panel = $('#panel-bolsa');
+$$('[data-abrir-bolsa]').forEach(b => b.addEventListener('click', () => { pintar(); abrir(panel); }));
+$('[data-cerrar]').addEventListener('click', () => cerrar(panel));
+$('[data-enviar]').addEventListener('click', () => {
+  if (!items.length) return;
+  const v = n => $(`[name="${n}"]:checked`, panel)?.value || '';
+  const nota = $('[name="nota"]', panel).value.trim();
+  const lineas = items.map(i => `• ${i.cant}x ${i.linea} — ${tallaTxt(i.talla)}${i.color ? ' — ' + i.color : ''}`).join('\n');
+  enviar(`Hola BOGA, armé mi selección en la web (${v('ciudad')}):\n${lineas}\nQuiero: ${v('modo')}${nota ? '\nNota: ' + nota : ''}`);
+});
+
+// La cita
+const mCita = $('#modal-cita'), fCita = $('#form-cita');
+$$('[data-cita]').forEach(b => b.addEventListener('click', () => abrir(mCita)));
+fCita.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.submitter?.value === 'cancelar') { cerrar(mCita); return; }
+  const v = n => $(`[name="${n}"]:checked`, fCita).value;
+  cerrar(mCita);
+  enviar(`Hola BOGA, quiero reservar una cita en ${v('c-ciudad')}, ${v('c-dia')} por la ${v('c-franja')}. ¿Qué horario tienen disponible?`);
+});
+
+// Botón flotante en celular: aparece pasada la portada si hay algo en la selección
+const flot = $('.flotante');
+function flotante() { flot.hidden = !(total() > 0 && scrollY > innerHeight * .8 && innerWidth < 760); }
+
+// ---------- Barra ----------
+const barra = $('#barra');
+addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48); flotante(); }, { passive: true });
+barra.classList.toggle('solida', scrollY > 48);
+
+// ---------- Video de portada ----------
+const video = $('.portada__video'), pausa = $('.portada__pausa');
+const fijar = parar => { parar ? video.pause() : video.play().catch(() => {}); pausa.setAttribute('aria-pressed', String(parar)); pausa.textContent = parar ? 'Reproducir video' : 'Pausar video'; };
+if (quieto.matches) fijar(true);
+pausa.addEventListener('click', () => fijar(!video.paused));
+quieto.addEventListener?.('change', e => fijar(e.matches));
+
+// ---------- Animaciones de entrada (una sola vez, nada si se pide reducir movimiento) ----------
+if (!quieto.matches) {
+  document.documentElement.classList.add('animar');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    $$('.manifiesto > *, .seccion__cabeza > *, .material, .lineas li, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .contacto > *, .cita__foto').forEach((el, i, todos) => {
+      el.classList.add(el.matches('img, .material, .lineas li') ? 'cortina' : 'aparece');
+      const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 90}ms`);
+      io.observe(el);
+    });
+  }
+}
+
+$('#anio').textContent = new Date().getFullYear();
+pintar();
