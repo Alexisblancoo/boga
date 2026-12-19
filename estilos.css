@@ -248,3 +248,4 @@ dialog.saliendo { animation: desaparecer .26s cubic-bezier(.4,0,1,1) forwards; }
 .aviso:popover-open { inset: auto; position: fixed; left: 50%; top: 84px; margin: 0; border: 0; }
 /* La regla "font:" reinicia las cifras: se repite al final para que gane */
 .linea__nombre, .item__nombre, .modal__titulo, #pb-titulo, .material h3 { font-variant-numeric: lining-nums tabular-nums; }
+button, a, label { -webkit-tap-highlight-color: transparent; }
