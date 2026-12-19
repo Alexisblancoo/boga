@@ -158,9 +158,9 @@ barra.classList.toggle('solida', scrollY > 48);
 
 // ---------- Video de portada ----------
 const video = $('.portada__video'), pausa = $('.portada__pausa');
-const fijar = parar => { parar ? video.pause() : video.play().catch(() => {}); pausa.setAttribute('aria-pressed', String(parar)); pausa.setAttribute('aria-label', parar ? 'Reproducir video' : 'Pausar video'); $('[data-icono-pausa]').toggleAttribute('hidden', parar); $('[data-icono-play]').toggleAttribute('hidden', !parar); };
+const fijar = parar => { document.documentElement.classList.toggle('calma', parar); parar ? video.pause() : video.play().catch(() => {}); pausa.setAttribute('aria-pressed', String(parar)); pausa.setAttribute('aria-label', parar ? 'Reproducir video' : 'Pausar video'); $('[data-icono-pausa]').toggleAttribute('hidden', parar); $('[data-icono-play]').toggleAttribute('hidden', !parar); };
 if (quieto.matches) fijar(true);
-pausa.addEventListener('click', () => fijar(!video.paused));
+pausa.addEventListener('click', () => fijar(pausa.getAttribute('aria-pressed') !== 'true'));
 quieto.addEventListener?.('change', e => fijar(e.matches));
 
 // ---------- Animaciones de entrada (una sola vez, nada si se pide reducir movimiento) ----------

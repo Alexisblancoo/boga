@@ -299,3 +299,16 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 .pase__pie { margin: 8px 0 0; font-size: .85rem; color: rgba(15,13,11,.65); }
 [hidden] { display: none !important; }
 .calce .grupo { margin-top: 10px; }
+
+/* La Cita: "deriva" lenta sobre la mano (zoom y paneo muy suaves, va y vuelve) */
+.cita { overflow: hidden; }
+.cita__foto { transform-origin: 62% 46%; will-change: transform; }
+@keyframes deriva-mano {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.11) translate3d(-2.2%, -1.6%, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cita__foto { animation: deriva-mano 24s cubic-bezier(.16, 1, .3, 1) infinite alternate; }
+  .cita.aparece .cita__foto, .cita .cita__foto.aparece { animation-delay: .2s; }
+}
+html.calma .cita__foto { animation-play-state: paused; }
