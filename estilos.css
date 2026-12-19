@@ -151,7 +151,6 @@ section { scroll-margin-top: 70px; }
   .cita__foto { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
   .pie { flex-direction: column; align-items: flex-start; gap: 10px; }
   .pie__chico { margin-left: 0; }
-  .barra .boton--fino { display: none; }
 }
 .linea { border: 0; padding: 0; width: 100%; cursor: pointer; color: inherit; font: inherit; text-align: left; }
 .linea__cta { display: inline-flex; gap: 6px; }
@@ -211,7 +210,7 @@ dialog::backdrop { background: rgba(15,13,11,.65); }
 .panel__ayuda { font-size: .8rem; color: rgba(239,232,220,.6); }
 
 /* Flotante y aviso */
-.flotante { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; height: 44px; padding: 0 18px; background: var(--crema); color: var(--negro); border: 0; font: 500 .75rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 8px 24px rgba(15,13,11,.25); cursor: pointer; }
+.flotante { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; height: 48px; min-width: 48px; padding: 0 18px; background: var(--crema); color: var(--negro); border: 0; font: 500 .75rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 8px 24px rgba(15,13,11,.25); cursor: pointer; }
 .aviso { position: fixed; left: 50%; top: 84px; z-index: 50; transform: translate(-50%, -8px); opacity: 0; pointer-events: none; background: var(--bordo); color: var(--crema); padding: 12px 18px; font-size: .88rem; border: 1px solid rgba(206,195,175,.25); transition: opacity .24s, transform .24s cubic-bezier(.22,1,.36,1); max-width: calc(100vw - 32px); }
 .aviso.ver { opacity: 1; transform: translate(-50%, 0); }
 
@@ -268,7 +267,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
 .tienda__fotos { grid-template-columns: 1fr; max-width: 520px; }
 
 /* Pausa como ícono discreto */
-.portada__pausa { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+.portada__pausa { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
 .portada__pausa svg { width: 16px; height: 16px; fill: none; stroke: var(--crema); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .portada__pausa svg[data-icono-play] { fill: var(--crema); stroke-width: 1.4; }
 
@@ -321,11 +320,18 @@ html.calma .cita__foto { animation-play-state: paused; }
 @media (max-width: 760px) {
   :root { --borde: 20px; }
   .boton { min-height: 46px; padding: 0 24px; font-size: .72rem; letter-spacing: .16em; }
-  .portada__acciones { max-width: none; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  /* Cabecera compacta: logo, CTA fino y bolsa sin apretarse */
+  .barra { gap: 10px; }
+  .barra__logo img { width: 88px; }
+  .barra__acciones { gap: 8px; }
+  .boton--fino { padding: 0 10px; }
+
+  .portada__acciones { max-width: none; flex-direction: column; align-items: flex-start; gap: 8px; }
   .portada__acciones .boton { width: auto; }
-  .portada__texto { padding-bottom: 72px; }
+  .portada__texto { padding: 0 20px 72px; }
   .portada h1 { font-size: clamp(2.3rem, 10.5vw, 2.9rem); }
-  .portada__bajada { font-size: .95rem; }
+  .portada__bajada { font-size: 1rem; }
   h2 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
   .seccion__cabeza { margin-bottom: 28px; }
   .seccion__bajada { font-size: .95rem; }
@@ -336,11 +342,11 @@ html.calma .cita__foto { animation-play-state: paused; }
   .material img, .material .tela { aspect-ratio: 3 / 4; }
   .material__num { margin: .9rem 0 .35rem; }
   .material h3 { font-size: 1.3rem; margin-bottom: .3rem; }
-  .material p { font-size: .86rem; line-height: 1.5; }
+  .material p { font-size: .92rem; line-height: 1.5; }
   .tela span { font-size: 1.7rem; }
 
   /* Colección: carrusel con asomo, no cajas apiladas */
-  .coleccion { padding: 64px 0 56px; }
+  .coleccion { padding: 64px 0 72px; }
   .lineas { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 20px; gap: 12px; padding-bottom: 6px; scrollbar-width: none; }
   .lineas::-webkit-scrollbar { display: none; }
   .lineas li { scroll-snap-align: start; }
@@ -358,6 +364,16 @@ html.calma .cita__foto { animation-play-state: paused; }
   .sedes dd { font-size: .9rem; }
   .contacto { padding: 72px 20px; gap: 1.6rem; }
   .contacto__logo { width: 150px; height: auto; }
+
+  /* Tacto: chips y cantidades a 48 px, controles chicos y "Quitar" a 44 px */
+  .chips span { height: 48px; }
+  .cantidad button { width: 48px; height: 48px; }
+  .cantidad--chica button { width: 44px; height: 44px; }
+  .item__quitar { min-width: 44px; min-height: 44px; padding: 4px 8px; }
+
+  /* Diálogos: la caja se desplaza en pantallas bajas */
+  .modal__caja { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .panel__caja { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 }
 
 /* Mano: marco con entrada + foto con paralaje (translate) y deriva (transform) */
