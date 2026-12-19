@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
+<link rel="canonical" href="https://alexisblancoo.github.io/boga/">
+<link rel="icon" href="img/logo-negro.png">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +40,7 @@
 <main id="contenido">
   <!-- 1. Portada -->
   <section class="portada" id="inicio" aria-labelledby="portada-titulo">
-    <video class="portada__video" src="img/comienzo.mp4" poster="img/caminando.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <video class="portada__video" src="img/comienzo.mp4" poster="img/caminando.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__texto">
       <p class="sobre">Santa Cruz · Cochabamba</p>
@@ -205,7 +207,7 @@
     <div class="modal__acciones"><button class="boton boton--crema" type="button" data-copiar>Copiar mensaje</button><button class="boton boton--claro" value="cancelar">Listo</button></div>
   </form>
 </dialog>
-<div class="aviso" role="status" aria-live="polite" data-aviso></div>
+<div class="aviso" role="status" aria-live="polite" popover="manual" data-aviso></div>
 
 <script src="app.js" defer></script>
 </body>

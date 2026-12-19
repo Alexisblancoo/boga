@@ -9,19 +9,24 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---------- Aviso breve ----------
 const aviso = $('[data-aviso]'); let tAviso;
-function avisar(texto) { aviso.textContent = texto; aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), 2600); }
+function avisar(texto) {
+  aviso.textContent = texto;
+  if (aviso.showPopover) { try { aviso.hidePopover(); } catch {} try { aviso.showPopover(); } catch {} }
+  aviso.classList.add('ver'); clearTimeout(tAviso);
+  tAviso = setTimeout(() => { aviso.classList.remove('ver'); setTimeout(() => { try { aviso.hidePopover?.(); } catch {} }, 300); }, 2600);
+}
 
 // ---------- Enviar un mensaje por el canal disponible ----------
 function enviar(texto) {
   if (numero) { open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener'); return; }
   // Sin WhatsApp todavía: abrimos el DM de Instagram en el mismo clic (si no, el navegador lo bloquea)
   // y copiamos el mensaje; si no se puede copiar, lo mostramos para copiarlo a mano.
-  open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener');
   const aMano = () => { $('[data-copiar-texto]').value = texto; abrir($('#modal-copiar')); };
-  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(texto).then(() => avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram), aMano);
-  else aMano();
+  const copia = navigator.clipboard?.writeText ? navigator.clipboard.writeText(texto) : Promise.reject();
+  open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener');
+  copia.then(() => avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram), aMano);
 }
-$('[data-copiar]').addEventListener('click', () => { const t = $('[data-copiar-texto]'); t.select(); try { document.execCommand('copy'); avisar('Copiado'); } catch {} });
+$('[data-copiar]').addEventListener('click', () => { const t = $('[data-copiar-texto]'); t.focus(); t.select(); t.setSelectionRange(0, 99999); try { document.execCommand('copy'); avisar('Copiado'); } catch {} });
 
 // Enlaces simples con mensaje fijo (ubicación, contacto)
 $$('[data-wa]').forEach(a => {
@@ -33,10 +38,10 @@ $('[data-canal-cita]').textContent = `Pedir mi cita por ${canal}`;
 $('[data-ayuda]').textContent = numero ? 'Se abre WhatsApp con tu selección lista para enviar.' : 'Copiamos tu selección y abrimos el chat de Instagram de BOGA: solo pégala y envía.';
 
 // ---------- Diálogos ----------
-function abrir(d) { d.showModal(); d.classList.remove('saliendo'); }
+function abrir(d) { clearTimeout(d._t); d.classList.remove('saliendo'); if (!d.open) d.showModal(); }
 function cerrar(d) {
   if (quieto.matches || !d.open) { d.close(); return; }
-  d.classList.add('saliendo'); setTimeout(() => { d.classList.remove('saliendo'); d.close(); }, 260);
+  d.classList.add('saliendo'); clearTimeout(d._t); d._t = setTimeout(() => { d.classList.remove('saliendo'); d.close(); }, 260);
 }
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) cerrar(d); }));
 $$('dialog').forEach(d => d.addEventListener('cancel', e => { e.preventDefault(); cerrar(d); }));
