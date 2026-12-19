@@ -384,3 +384,15 @@ html.calma .cita__foto { animation-play-state: paused; }
 .cita__marco.entrada.visto { clip-path: inset(0 0 0 0); transform: none; }
 @media (max-width: 760px) { .cita__marco { min-height: 0; aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) { .cita__marco .cita__foto { translate: none; } }
+
+/* Validación Gemini (celular) */
+@media (max-width: 760px) {
+  .barra { padding-top: 12px; padding-bottom: 12px; }
+  .barra .boton--fino { min-height: 36px; height: 36px; padding: 0 12px; font-size: .62rem; letter-spacing: .12em; border-color: rgba(239,232,220,.3); }
+  .barra [data-abrir-bolsa] { width: 36px; height: 36px; }
+  .contacto .portada__acciones { align-items: center; }
+  .flotante { background: var(--negro); color: var(--crema); height: 44px; padding: 0 16px; font-size: .66rem; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .cita__marco { aspect-ratio: 1 / 1; }
+  .cita__foto { object-position: 50% 18%; }
+  .linea::after { background: linear-gradient(to top, rgba(12,10,9,.82) 0%, rgba(12,10,9,.3) 48%, transparent 100%); }
+}
