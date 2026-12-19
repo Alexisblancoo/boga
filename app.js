@@ -63,7 +63,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function pintar() {
   const n = total();
   $$('[data-contador]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
-  $('[data-contador-f]').textContent = n;
   $('[data-abrir-bolsa]').setAttribute('aria-label', `Tu selección, ${n} ${n === 1 ? 'prenda' : 'prendas'}`);
   $('[data-vacio]').hidden = n > 0; $('[data-pie]').hidden = n === 0;
   $('[data-items]').innerHTML = items.map((it, k) => `
@@ -147,13 +146,28 @@ $('[data-pase-volver]').addEventListener('click', () => { mPase.close(); abrir(m
 $('[data-pase-enviar]').addEventListener('click', () => { cerrar(mPase); enviar(msgCita); });
 mPase.addEventListener('click', e => { if (e.target === mPase) cerrar(mPase); });
 
-// Botón flotante en celular: aparece pasada la portada si hay algo en la selección
+// Botón flotante en celular: acompaña la compra pasada la portada, con o sin prendas
 const flot = $('.flotante');
-function flotante() { flot.hidden = !(total() > 0 && scrollY > innerHeight * .8 && innerWidth < 760); }
+function flotante() {
+  const n = total();
+  const texto = n ? `Ver mi selección (${n})` : 'Ver colección';
+  const etiqueta = n ? `${texto}, ${n === 1 ? '1 prenda' : n + ' prendas'}` : texto;
+  if (flot.textContent !== texto) flot.textContent = texto;
+  if (flot.getAttribute('aria-label') !== etiqueta) flot.setAttribute('aria-label', etiqueta);
+  flot.hidden = !(innerWidth < 760 && scrollY > innerHeight * .8);
+}
+flot.addEventListener('click', () => {
+  if (total() > 0) { pintar(); abrir(panel); return; }
+  $('#coleccion').scrollIntoView({ block: 'start', behavior: 'instant' });
+  const titulo = $('#coleccion-titulo');
+  titulo.setAttribute('tabindex', '-1');
+  titulo.focus({ preventScroll: true });
+});
 
 // ---------- Barra ----------
 const barra = $('#barra');
 addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48); flotante(); }, { passive: true });
+addEventListener('resize', flotante, { passive: true });
 barra.classList.toggle('solida', scrollY > 48);
 
 // ---------- Video de portada ----------
