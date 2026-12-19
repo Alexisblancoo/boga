@@ -34,7 +34,7 @@ $$('[data-wa]').forEach(a => {
   if (a.hasAttribute('data-canal')) a.textContent = `Escribir por ${canal}`;
 });
 $('[data-enviar]').textContent = `Enviar por ${canal}`;
-$('[data-canal-cita]').textContent = `Enviar solicitud por ${canal}`;
+$('[data-canal-cita]').textContent = `Avisar por ${canal}`;
 if (!numero) $$('[data-solo-con-whatsapp]').forEach(el => el.hidden = true);
 $('[data-ayuda]').textContent = numero ? 'Se abre WhatsApp con tu selección lista para enviar.' : 'Copiamos tu selección y abrimos el chat de Instagram de BOGA: solo pégala y envía.';
 
@@ -135,7 +135,7 @@ fCita.addEventListener('submit', e => {
   const llevar = total() > 0 && fCita['c-llevar'].checked;
   const franja = v('c-franja') === 'a coordinar' ? 'horario a coordinar' : 'por la ' + v('c-franja');
   const sel = llevar ? '\nQuiero probarme mi selección:\n' + items.map(i => `• ${i.cant}x ${i.linea} — ${tallaTxt(i.talla)}${i.color ? ' — ' + i.color : ''}`).join('\n') : '';
-  msgCita = `Hola BOGA, quiero solicitar La Cita en ${v('c-ciudad')}, ${v('c-dia')}, ${franja}.\nVengo a: ${v('c-objetivo')}.${sel}${calceTxt() ? '\n' + calceTxt() : ''}\n¿Qué horario tienen disponible?`;
+  msgCita = `Hola BOGA, quiero pasar por la tienda de ${v('c-ciudad')} ${v('c-dia')}, ${franja}.\nVoy a: ${v('c-objetivo')}.${sel}${calceTxt() ? '\n' + calceTxt() : ''}\n¿Me confirman?`;
   $('[data-pase-ciudad]').textContent = v('c-ciudad');
   const filas = [['Cuándo', `${v('c-dia')} · ${franja.replace('por la ', '')}`], ['Vienes a', v('c-objetivo')]];
   if (llevar) filas.push(['Probador', total() === 1 ? '1 prenda lista' : total() + ' prendas listas']);

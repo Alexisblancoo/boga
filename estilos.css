@@ -312,3 +312,50 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
   .cita.aparece .cita__foto, .cita .cita__foto.aparece { animation-delay: .2s; }
 }
 html.calma .cita__foto { animation-play-state: paused; }
+
+/* Enlace de texto (acción secundaria liviana) */
+.enlace { background: none; border: 0; padding: 10px 0; color: var(--crema); font: 400 .95rem/1.2 var(--sans); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(239,232,220,.45); cursor: pointer; justify-self: start; }
+.enlace:hover { text-decoration-color: var(--crema); }
+
+/* ---------- Celular: más liviano y fino ---------- */
+@media (max-width: 760px) {
+  :root { --borde: 20px; }
+  .boton { min-height: 46px; padding: 0 24px; font-size: .72rem; letter-spacing: .16em; }
+  .portada__acciones { max-width: none; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .portada__acciones .boton { width: auto; }
+  .portada__texto { padding-bottom: 72px; }
+  .portada h1 { font-size: clamp(2.3rem, 10.5vw, 2.9rem); }
+  .portada__bajada { font-size: .95rem; }
+  h2 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
+  .seccion__cabeza { margin-bottom: 28px; }
+  .seccion__bajada { font-size: .95rem; }
+
+  /* Materiales: dos columnas compactas */
+  .materiales { padding-top: 64px; padding-bottom: 72px; }
+  .materiales__grilla { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .material img, .material .tela { aspect-ratio: 3 / 4; }
+  .material__num { margin: .9rem 0 .35rem; }
+  .material h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+  .material p { font-size: .86rem; line-height: 1.5; }
+  .tela span { font-size: 1.7rem; }
+
+  /* Colección: carrusel con asomo, no cajas apiladas */
+  .coleccion { padding: 64px 0 56px; }
+  .lineas { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 20px; gap: 12px; padding-bottom: 6px; scrollbar-width: none; }
+  .lineas::-webkit-scrollbar { display: none; }
+  .lineas li { scroll-snap-align: start; }
+  .linea { aspect-ratio: 4 / 5; }
+  .linea__nombre { font-size: 1.45rem; }
+
+  /* En tienda: foto apaisada y texto apretado */
+  .cita__foto { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 30%; }
+  .cita__texto { padding: 32px 20px 60px; }
+  .cita p:not(.sobre) { margin: 1rem 0 1.4rem; font-size: .95rem; }
+  .cita__incluye { margin: 0 0 1.8rem; font-size: .9rem; }
+
+  .tienda { padding: 64px 20px; gap: 28px; }
+  .tienda__fotos img { aspect-ratio: 4 / 3; }
+  .sedes dd { font-size: .9rem; }
+  .contacto { padding: 72px 20px; gap: 1.6rem; }
+  .contacto__logo { width: 150px; height: auto; }
+}
