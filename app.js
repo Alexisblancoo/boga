@@ -168,12 +168,25 @@ if (!quieto.matches) {
   document.documentElement.classList.add('animar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.manifiesto > *, .seccion__cabeza > *, .material, .lineas li, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .contacto > *, .cita__foto').forEach((el, i, todos) => {
+    $$('.manifiesto > *, .seccion__cabeza > *, .material, .lineas li, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .contacto > *').forEach((el, i, todos) => {
       el.classList.add(el.matches('img, .material, .lineas li') ? 'cortina' : 'aparece');
       const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 90}ms`);
       io.observe(el);
     });
   }
+}
+
+// Mano de "En tienda": entrada (sube y se revela) + paralaje al deslizar
+const marco = $('.cita__marco'), mano = $('.cita__foto');
+if (marco && !quieto.matches) {
+  marco.classList.add('entrada');
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { marco.classList.add('visto'); o.disconnect(); } }), { threshold: 0.18 }).observe(marco.parentElement);
+  else marco.classList.add('visto');
+  let pend = false;
+  const mover = () => { pend = false; if (document.documentElement.classList.contains('calma')) return;
+    const r = marco.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const d = (r.top + r.height / 2 - innerHeight / 2) * -0.09; mano.style.setProperty('--py', Math.max(-36, Math.min(36, d)).toFixed(1) + 'px'); };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mover); } }, { passive: true }); mover();
 }
 
 $('#anio').textContent = new Date().getFullYear();

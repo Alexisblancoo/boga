@@ -359,3 +359,12 @@ html.calma .cita__foto { animation-play-state: paused; }
   .contacto { padding: 72px 20px; gap: 1.6rem; }
   .contacto__logo { width: 150px; height: auto; }
 }
+
+/* Mano: marco con entrada + foto con paralaje (translate) y deriva (transform) */
+.cita__marco { position: relative; overflow: hidden; min-height: 420px; }
+.cita__marco .cita__foto { position: absolute; inset: 0; height: 100%; min-height: 0; translate: 0 var(--py, 0px); }
+@keyframes deriva-mano { 0% { transform: scale(1.1) translate3d(0, 0, 0); } 100% { transform: scale(1.18) translate3d(-2%, -1.4%, 0); } }
+.cita__marco.entrada { clip-path: inset(100% 0 0 0); transform: translate3d(0, 70px, 0); transition: clip-path 1.3s cubic-bezier(.16, 1, .3, 1), transform 1.3s cubic-bezier(.16, 1, .3, 1); }
+.cita__marco.entrada.visto { clip-path: inset(0 0 0 0); transform: none; }
+@media (max-width: 760px) { .cita__marco { min-height: 0; aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { .cita__marco .cita__foto { translate: none; } }
