@@ -34,7 +34,8 @@ $$('[data-wa]').forEach(a => {
   if (a.hasAttribute('data-canal')) a.textContent = `Escribir por ${canal}`;
 });
 $('[data-enviar]').textContent = `Enviar por ${canal}`;
-$('[data-canal-cita]').textContent = `Pedir mi cita por ${canal}`;
+$('[data-canal-cita]').textContent = `Enviar solicitud por ${canal}`;
+if (!numero) $$('[data-solo-con-whatsapp]').forEach(el => el.hidden = true);
 $('[data-ayuda]').textContent = numero ? 'Se abre WhatsApp con tu selección lista para enviar.' : 'Copiamos tu selección y abrimos el chat de Instagram de BOGA: solo pégala y envía.';
 
 // ---------- Diálogos ----------
@@ -52,7 +53,11 @@ const valido = i => i && typeof i.linea === 'string' && typeof i.talla === 'stri
 let items = []; try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (Array.isArray(g)) items = g.filter(valido).slice(0, 20); } catch {}
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch {} };
 const total = () => items.reduce((s, i) => s + i.cant, 0);
-const tallaTxt = t => /^No sé/.test(t) ? 'Necesito asesoría de talla' : 'Talla ' + t;
+const tallaTxt = t => /^(No sé|Prefiero)/.test(t) ? 'Necesito asesoría de talla' : 'Talla ' + t;
+// Perfil de calce: se pide una vez y viaja en cada mensaje
+const CLAVE_CALCE = 'boga-calce';
+let calce = {}; try { const g = JSON.parse(localStorage.getItem(CLAVE_CALCE)); if (g && typeof g === 'object') calce = { altura: +g.altura || '', peso: +g.peso || '', ajuste: typeof g.ajuste === 'string' ? g.ajuste : '' }; } catch {}
+const calceTxt = () => { const p = []; if (calce.altura) p.push(calce.altura + ' cm'); if (calce.peso) p.push(calce.peso + ' kg'); if (calce.ajuste) p.push('calce ' + calce.ajuste); return p.length ? 'Mi calce: ' + p.join(', ') : ''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function pintar() {
@@ -80,7 +85,11 @@ $('[data-items]').addEventListener('click', e => {
 const mLinea = $('#modal-linea'), fLinea = $('#form-linea'); let lineaActual = '';
 $$('[data-linea]').forEach(b => b.addEventListener('click', () => {
   lineaActual = b.dataset.linea; $('#ml-titulo').textContent = lineaActual;
-  fLinea.reset(); fLinea.cant.value = 1; abrir(mLinea);
+  fLinea.reset(); fLinea.cant.value = 1;
+  fLinea.altura.value = calce.altura || ''; fLinea.peso.value = calce.peso || '';
+  if (calce.ajuste) { const r = fLinea.querySelector(`[name="ajuste"][value="${calce.ajuste}"]`); if (r) r.checked = true; }
+  $('[data-calce]').open = !calceTxt();
+  abrir(mLinea);
 }));
 fLinea.addEventListener('click', e => {
   const d = e.target.closest('[data-mas],[data-menos]'); if (!d) return;
@@ -90,10 +99,13 @@ fLinea.addEventListener('submit', e => {
   e.preventDefault();
   if (e.submitter?.value === 'cancelar') { cerrar(mLinea); return; }
   if (!fLinea.reportValidity()) return;
+  const num = (v, a, b) => { const n = Math.round(+v); return n >= a && n <= b ? n : ''; };
+  calce = { altura: num(fLinea.altura.value, 140, 215), peso: num(fLinea.peso.value, 40, 160), ajuste: fLinea.querySelector('[name="ajuste"]:checked')?.value || '' };
+  try { localStorage.setItem(CLAVE_CALCE, JSON.stringify(calce)); } catch {}
   const it = { linea: lineaActual, talla: fLinea.talla.value, color: fLinea.color.value.trim(), cant: +fLinea.cant.value };
   const igual = items.find(i => i.linea === it.linea && i.talla === it.talla && i.color === it.color);
   igual ? (igual.cant = Math.min(5, igual.cant + it.cant)) : items.push(it);
-  guardar(); pintar(); cerrar(mLinea); avisar(`Añadido: ${it.linea}`);
+  guardar(); pintar(); cerrar(mLinea); avisar(`Agregado: ${it.linea}`);
   $$('.bolsa-btn').forEach(b => { b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso'); });
 });
 
@@ -106,19 +118,34 @@ $('[data-enviar]').addEventListener('click', () => {
   const v = n => $(`[name="${n}"]:checked`, panel)?.value || '';
   const nota = $('[name="nota"]', panel).value.trim();
   const lineas = items.map(i => `• ${i.cant}x ${i.linea} — ${tallaTxt(i.talla)}${i.color ? ' — ' + i.color : ''}`).join('\n');
-  enviar(`Hola BOGA, armé mi selección en la web (${v('ciudad')}):\n${lineas}\nQuiero: ${v('modo')}${nota ? '\nNota: ' + nota : ''}`);
+  enviar(`Hola BOGA, armé mi selección en la web (${v('ciudad')}):\n${lineas}\nQuiero: ${v('modo')}${calceTxt() ? '\n' + calceTxt() : ''}${nota ? '\nNota: ' + nota : ''}`);
 });
 
 // La cita
 const mCita = $('#modal-cita'), fCita = $('#form-cita');
-$$('[data-cita]').forEach(b => b.addEventListener('click', () => abrir(mCita)));
+$$('[data-cita]').forEach(b => b.addEventListener('click', () => {
+  const n = total(); $('[data-con-seleccion]').hidden = n === 0; $('[data-n-sel]').textContent = n === 1 ? '1 prenda' : n + ' prendas';
+  abrir(mCita);
+}));
+const mPase = $('#modal-pase'); let msgCita = '';
 fCita.addEventListener('submit', e => {
   e.preventDefault();
   if (e.submitter?.value === 'cancelar') { cerrar(mCita); return; }
   const v = n => $(`[name="${n}"]:checked`, fCita).value;
-  cerrar(mCita);
-  enviar(`Hola BOGA, quiero reservar una cita en ${v('c-ciudad')}, ${v('c-dia')} por la ${v('c-franja')}. ¿Qué horario tienen disponible?`);
+  const llevar = total() > 0 && fCita['c-llevar'].checked;
+  const franja = v('c-franja') === 'a coordinar' ? 'horario a coordinar' : 'por la ' + v('c-franja');
+  const sel = llevar ? '\nQuiero probarme mi selección:\n' + items.map(i => `• ${i.cant}x ${i.linea} — ${tallaTxt(i.talla)}${i.color ? ' — ' + i.color : ''}`).join('\n') : '';
+  msgCita = `Hola BOGA, quiero solicitar La Cita en ${v('c-ciudad')}, ${v('c-dia')}, ${franja}.\nVengo a: ${v('c-objetivo')}.${sel}${calceTxt() ? '\n' + calceTxt() : ''}\n¿Qué horario tienen disponible?`;
+  $('[data-pase-ciudad]').textContent = v('c-ciudad');
+  const filas = [['Cuándo', `${v('c-dia')} · ${franja.replace('por la ', '')}`], ['Vienes a', v('c-objetivo')]];
+  if (llevar) filas.push(['Probador', total() === 1 ? '1 prenda lista' : total() + ' prendas listas']);
+  if (calceTxt()) filas.push(['Calce', calceTxt().replace('Mi calce: ', '')]);
+  $('[data-pase-datos]').innerHTML = filas.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+  mCita.close(); abrir(mPase);
 });
+$('[data-pase-volver]').addEventListener('click', () => { mPase.close(); abrir(mCita); });
+$('[data-pase-enviar]').addEventListener('click', () => { cerrar(mPase); enviar(msgCita); });
+mPase.addEventListener('click', e => { if (e.target === mPase) cerrar(mPase); });
 
 // Botón flotante en celular: aparece pasada la portada si hay algo en la selección
 const flot = $('.flotante');
@@ -131,7 +158,7 @@ barra.classList.toggle('solida', scrollY > 48);
 
 // ---------- Video de portada ----------
 const video = $('.portada__video'), pausa = $('.portada__pausa');
-const fijar = parar => { parar ? video.pause() : video.play().catch(() => {}); pausa.setAttribute('aria-pressed', String(parar)); pausa.textContent = parar ? 'Reproducir video' : 'Pausar video'; };
+const fijar = parar => { parar ? video.pause() : video.play().catch(() => {}); pausa.setAttribute('aria-pressed', String(parar)); pausa.setAttribute('aria-label', parar ? 'Reproducir video' : 'Pausar video'); $('[data-icono-pausa]').toggleAttribute('hidden', parar); $('[data-icono-play]').toggleAttribute('hidden', !parar); };
 if (quieto.matches) fijar(true);
 pausa.addEventListener('click', () => fijar(!video.paused));
 quieto.addEventListener?.('change', e => fijar(e.matches));
