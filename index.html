@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BOGA · Ropa de hombre en Santa Cruz y Cochabamba</title>
-<meta name="description" content="BOGA: básicas de algodón pima y camisas 100% lino. No necesitas complicarte para vestir bien. Santa Cruz y Cochabamba. Agenda tu cita por WhatsApp.">
+<meta name="description" content="BOGA: básicas de algodón pima y camisas 100% lino. No necesitas complicarte para vestir bien. Santa Cruz y Cochabamba. Arma tu selección o agenda tu cita.">
 <meta property="og:title" content="BOGA · Elegancia sin complicaciones">
-<meta property="og:description" content="Básicas de algodón pima y camisas 100% lino. Santa Cruz y Cochabamba. Agenda tu cita por WhatsApp.">
+<meta property="og:description" content="Básicas de algodón pima y camisas 100% lino. Santa Cruz y Cochabamba. Arma tu selección o agenda tu cita.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alexisblancoo.github.io/boga/">
 <meta property="og:image" content="https://alexisblancoo.github.io/boga/img/og.jpg">
@@ -175,7 +175,7 @@
     <ul class="items" role="list" data-items></ul>
     <div class="panel__pie" data-pie>
       <fieldset class="grupo"><legend>Ciudad</legend><div class="chips"><label><input type="radio" name="ciudad" value="Santa Cruz" checked><span>Santa Cruz</span></label><label><input type="radio" name="ciudad" value="Cochabamba"><span>Cochabamba</span></label></div></fieldset>
-      <fieldset class="grupo"><legend>¿Qué prefieres?</legend><div class="chips"><label class="chip--ancho"><input type="radio" name="modo" value="Consultar disponibilidad" checked><span>Consultar disponibilidad</span></label><label class="chip--ancho"><input type="radio" name="modo" value="Probar en La Cita"><span>Probar en La Cita</span></label></div></fieldset>
+      <fieldset class="grupo"><legend>¿Qué prefieres?</legend><div class="chips"><label class="chip--ancho"><input type="radio" name="modo" value="Consultar precio y disponibilidad" checked><span>Precio y disponibilidad</span></label><label class="chip--ancho"><input type="radio" name="modo" value="Probar en La Cita"><span>Probar en La Cita</span></label></div></fieldset>
       <label class="campo"><span>Nota <small>(opcional)</small></span><textarea name="nota" rows="2" maxlength="200" placeholder="Ej. mido 1,78 m y peso 76 kg"></textarea></label>
       <button class="boton boton--crema boton--lleno" type="button" data-enviar>Enviar por WhatsApp</button>
       <p class="panel__ayuda" data-ayuda></p>
@@ -188,6 +188,7 @@
   <form method="dialog" class="modal__caja" id="form-cita">
     <p class="sobre">La cita</p>
     <h2 id="mc-titulo" class="modal__titulo">Reserva tu momento</h2>
+    <p class="modal__nota">Es una solicitud: te respondemos para confirmar el día y la hora.</p>
     <fieldset class="grupo"><legend>Ciudad</legend><div class="chips"><label><input type="radio" name="c-ciudad" value="Santa Cruz" checked><span>Santa Cruz</span></label><label><input type="radio" name="c-ciudad" value="Cochabamba"><span>Cochabamba</span></label></div></fieldset>
     <fieldset class="grupo"><legend>¿Cuándo?</legend><div class="chips"><label><input type="radio" name="c-dia" value="hoy"><span>Hoy</span></label><label><input type="radio" name="c-dia" value="mañana" checked><span>Mañana</span></label><label class="chip--ancho"><input type="radio" name="c-dia" value="esta semana"><span>Esta semana</span></label></div></fieldset>
     <fieldset class="grupo"><legend>Franja</legend><div class="chips"><label><input type="radio" name="c-franja" value="mañana"><span>Mañana</span></label><label><input type="radio" name="c-franja" value="tarde" checked><span>Tarde</span></label><label><input type="radio" name="c-franja" value="noche"><span>Noche</span></label></div></fieldset>
@@ -196,6 +197,14 @@
 </dialog>
 
 <button class="flotante" type="button" data-abrir-bolsa hidden>Tu selección (<span data-contador-f>0</span>)</button>
+<dialog class="modal" id="modal-copiar" aria-labelledby="cp-titulo">
+  <form method="dialog" class="modal__caja">
+    <h2 id="cp-titulo" class="modal__titulo">Tu mensaje está listo</h2>
+    <p class="modal__nota">Cópialo y pégalo en el chat de BOGA que se abrió.</p>
+    <textarea class="copiar__texto" rows="7" readonly data-copiar-texto></textarea>
+    <div class="modal__acciones"><button class="boton boton--crema" type="button" data-copiar>Copiar mensaje</button><button class="boton boton--claro" value="cancelar">Listo</button></div>
+  </form>
+</dialog>
 <div class="aviso" role="status" aria-live="polite" data-aviso></div>
 
 <script src="app.js" defer></script>

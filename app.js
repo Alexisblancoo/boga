@@ -12,13 +12,16 @@ const aviso = $('[data-aviso]'); let tAviso;
 function avisar(texto) { aviso.textContent = texto; aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), 2600); }
 
 // ---------- Enviar un mensaje por el canal disponible ----------
-async function enviar(texto) {
+function enviar(texto) {
   if (numero) { open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener'); return; }
-  // Sin WhatsApp todavía: copiamos el mensaje y abrimos el DM de Instagram para pegarlo.
-  try { await navigator.clipboard.writeText(texto); avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram); }
-  catch { avisar('Abrimos Instagram: escríbenos tu consulta'); }
-  setTimeout(() => open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener'), 700);
+  // Sin WhatsApp todavía: abrimos el DM de Instagram en el mismo clic (si no, el navegador lo bloquea)
+  // y copiamos el mensaje; si no se puede copiar, lo mostramos para copiarlo a mano.
+  open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener');
+  const aMano = () => { $('[data-copiar-texto]').value = texto; abrir($('#modal-copiar')); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(texto).then(() => avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram), aMano);
+  else aMano();
 }
+$('[data-copiar]').addEventListener('click', () => { const t = $('[data-copiar-texto]'); t.select(); try { document.execCommand('copy'); avisar('Copiado'); } catch {} });
 
 // Enlaces simples con mensaje fijo (ubicación, contacto)
 $$('[data-wa]').forEach(a => {
@@ -40,7 +43,8 @@ $$('dialog').forEach(d => d.addEventListener('cancel', e => { e.preventDefault()
 
 // ---------- Tu selección (se guarda en este celular) ----------
 const CLAVE = 'boga-seleccion';
-let items = []; try { items = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch {}
+const valido = i => i && typeof i.linea === 'string' && typeof i.talla === 'string' && Number.isInteger(i.cant) && i.cant >= 1 && i.cant <= 5 && (i.color == null || typeof i.color === 'string');
+let items = []; try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (Array.isArray(g)) items = g.filter(valido).slice(0, 20); } catch {}
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch {} };
 const total = () => items.reduce((s, i) => s + i.cant, 0);
 const tallaTxt = t => /^No sé/.test(t) ? 'Necesito asesoría de talla' : 'Talla ' + t;
