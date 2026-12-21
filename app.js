@@ -19,18 +19,23 @@ function avisar(texto) {
 // ---------- Enviar un mensaje por el canal disponible ----------
 function enviar(texto) {
   if (numero) { open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener'); return; }
-  // Sin WhatsApp todavía: abrimos el DM de Instagram en el mismo clic (si no, el navegador lo bloquea)
-  // y copiamos el mensaje; si no se puede copiar, lo mostramos para copiarlo a mano.
-  const aMano = () => { $('[data-copiar-texto]').value = texto; abrir($('#modal-copiar')); };
-  const copia = navigator.clipboard?.writeText ? navigator.clipboard.writeText(texto) : Promise.reject();
-  open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener');
-  copia.then(() => avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram), aMano);
+  // Instagram no permite prellenar el chat: mostramos el mensaje y, con un toque, se copia y se abre el chat
+  $('[data-copiar-texto]').value = texto; estadoCopiar(false); abrir($('#modal-copiar'));
 }
-// Copiar a mano: execCommand puede devolver false sin lanzar error; solo avisamos "Copiado" si de verdad copió
+let aMano = false; // el celular no dejó copiar: el cliente lo copia manteniendo presionado
+function estadoCopiar(fallo) {
+  aMano = fallo;
+  $('[data-copiar]').textContent = fallo ? 'Ya lo copié, abrir el chat' : 'Copiar y abrir el chat';
+  $('[data-copiar-nota]').textContent = fallo ? 'Tu celular no dejó copiarlo. Mantén presionado el texto, elige Copiar y abre el chat.' : 'Lo copiamos y abrimos el chat de @' + TIENDA.instagram + '. Ahí mantén presionado, pega y envía.';
+}
 $('[data-copiar]').addEventListener('click', () => {
-  const t = $('[data-copiar-texto]'); t.focus(); t.select(); t.setSelectionRange(0, 99999);
-  let copiado = false; try { copiado = document.execCommand('copy'); } catch {}
-  avisar(copiado ? 'Copiado' : 'Mantén presionado el texto para copiarlo');
+  if (!aMano) {
+    const t = $('[data-copiar-texto]'); t.focus(); t.select(); t.setSelectionRange(0, 99999);
+    let copiado = false; try { copiado = document.execCommand('copy'); } catch {}
+    if (!copiado) { estadoCopiar(true); return; }
+  }
+  open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener');
+  cerrar($('#modal-copiar')); avisar('Pega el mensaje en el chat de @' + TIENDA.instagram);
 });
 
 // Enlaces simples con mensaje fijo (ubicación, contacto)
@@ -41,7 +46,7 @@ $$('[data-wa]').forEach(a => {
 $('[data-enviar]').textContent = `Enviar por ${canal}`;
 $('[data-canal-cita]').textContent = `Avisar por ${canal}`;
 if (!numero) $$('[data-solo-con-whatsapp]').forEach(el => el.hidden = true);
-$('[data-ayuda]').textContent = numero ? 'Se abre WhatsApp con tu selección lista para enviar.' : 'Copiamos tu selección y abrimos el chat de Instagram de BOGA: solo pégala y envía.';
+$('[data-ayuda]').textContent = numero ? 'Se abre WhatsApp con tu selección lista para enviar.' : 'Te mostramos el mensaje listo para pegar en el chat de Instagram de BOGA.';
 
 // ---------- Diálogos ----------
 function abrir(d) { clearTimeout(d._t); d.classList.remove('saliendo'); if (!d.open) d.showModal(); }
@@ -69,7 +74,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const INTENCIONES = {
   'colores-precios': 'Hola BOGA, ¿qué colores y precios tienen hoy?',
   'talla': 'Hola BOGA, ¿me ayudan con mi talla?',
-  'ubicacion-horarios': 'Hola BOGA, ¿dónde están y en qué horarios atienden?'
+  'horarios': 'Hola BOGA, ¿en qué horarios atienden?'
 };
 $$('[data-intencion]').forEach(b => b.addEventListener('click', () => {
   let texto = INTENCIONES[b.dataset.intencion] || '';
@@ -104,6 +109,11 @@ $('[data-items]').addEventListener('click', e => {
 const mLinea = $('#modal-linea'), fLinea = $('#form-linea'); let lineaActual = '';
 $$('[data-linea]').forEach(b => b.addEventListener('click', () => {
   lineaActual = b.dataset.linea; $('#ml-titulo').textContent = lineaActual;
+  // Tallas y colores de esta prenda (vienen de datos/catalogo.json)
+  const partes = s => (s || '').split('|').filter(Boolean), asesoria = $('[value="Prefiero asesoría"]', fLinea).closest('label');
+  $$('[data-grupo="talla"] label', fLinea).forEach(l => l !== asesoria && l.remove());
+  asesoria.insertAdjacentHTML('beforebegin', partes(b.dataset.tallas).map(t => `<label><input type="radio" name="talla" value="${esc(t)}" required><span>${esc(t)}</span></label>`).join(''));
+  $('#lista-colores').innerHTML = partes(b.dataset.colores).map(c => `<option value="${esc(c)}">`).join('');
   fLinea.reset(); fLinea.cant.value = 1;
   fLinea.altura.value = calce.altura || ''; fLinea.peso.value = calce.peso || '';
   if (calce.ajuste) { const r = fLinea.querySelector(`[name="ajuste"][value="${calce.ajuste}"]`); if (r) r.checked = true; }

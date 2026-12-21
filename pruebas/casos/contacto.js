@@ -1,5 +1,5 @@
 prueba('contacto', 'contacto: textos', { ancho: 390 }, ({ $, css }) => {
-  igual($('.contacto__bajada').textContent, 'Tallas, disponibilidad y ubicación por mensaje.', 'bajada');
+  igual($('.contacto__bajada').textContent, 'Tallas, precios y disponibilidad por mensaje.', 'bajada');
   igual($('#contacto [data-canal]').textContent, 'Escribir por Instagram', 'canal');
   igual(css('#contacto', 'background-color'), 'rgb(15, 13, 11)', 'fondo');
 });

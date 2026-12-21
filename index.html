@@ -20,6 +20,12 @@
 <link rel="stylesheet" href="estilos.css">
 <link rel="canonical" href="https://alexisblancoo.github.io/boga/">
 <link rel="icon" href="img/logo-negro.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ClothingStore","name":"BOGA Santa Cruz","url":"https://alexisblancoo.github.io/boga/","image":"https://alexisblancoo.github.io/boga/img/og.jpg","sameAs":"https://www.instagram.com/boga.men/","address":{"@type":"PostalAddress","streetAddress":"Av. Los Cusis, Macororó 13/14","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"}},
+{"@type":"ClothingStore","name":"BOGA Cochabamba","url":"https://alexisblancoo.github.io/boga/","image":"https://alexisblancoo.github.io/boga/img/og.jpg","sameAs":"https://www.instagram.com/boga.men/","address":{"@type":"PostalAddress","streetAddress":"Hupermall, planta baja","addressLocality":"Cochabamba","addressCountry":"BO"}}
+]}
+</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -58,7 +64,7 @@
       <div class="portada__acciones">
         <a class="boton boton--crema" href="#coleccion">Ver la colección</a>
         <button class="enlace-flecha" type="button" data-cita>O pásate por la tienda<svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 0.5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
-        <a class="enlace-flecha" href="#contacto" data-wa="Hola BOGA, quiero más información." data-canal>Escribir por Instagram</a>
+        <a class="enlace-flecha" href="#contacto" data-wa="Hola BOGA, vi la web. ¿Qué prendas y colores tienen hoy?" data-canal>Escribir por Instagram</a>
       </div>
       <p class="portada__pie">Algodón pima · Lino 100%</p>
     </div>
@@ -83,6 +89,7 @@
         <h2 id="coleccion-titulo" class="titulo-seccion">La colección</h2>
       </header>
       <p class="seccion__bajada">Elige y arma tu selección. Te confirmamos talla, color y precio por mensaje.</p>
+      <!-- catalogo:inicio (lo escribe herramientas/armar.cjs; no editar a mano) -->
       <article class="panel" id="basicas">
         <div class="panel__img" aria-hidden="true">
           <img src="img/caminando.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
@@ -95,7 +102,7 @@
             <div><dt>Color</dt><dd>Te lo confirmamos por mensaje</dd></div>
             <div><dt>Calce</dt><dd>Al cuerpo, clásico u holgado</dd></div>
           </dl>
-          <button class="enlace-flecha" type="button" data-linea="Básicas de algodón pima">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+          <button class="enlace-flecha" type="button" data-linea="Básicas de algodón pima" data-tallas="S|M|L|XL" data-colores="">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
         </div>
       </article>
       <article class="panel" id="camisas">
@@ -114,9 +121,10 @@
             <div><dt>Color</dt><dd>Te lo confirmamos por mensaje</dd></div>
             <div><dt>Para</dt><dd>El día a día o una ocasión</dd></div>
           </dl>
-          <button class="enlace-flecha" type="button" data-linea="Camisas 100% lino">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+          <button class="enlace-flecha" type="button" data-linea="Camisas 100% lino" data-tallas="S|M|L|XL" data-colores="">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
         </div>
       </article>
+      <!-- catalogo:fin -->
     </div>
   </section>
 
@@ -171,22 +179,20 @@
           <dl class="sedes">
             <div>
               <dt>Santa&nbsp;Cruz</dt>
-              <dd>Tienda física · ubicación y horarios por mensaje</dd>
-              <dd class="sedes__enlace"><a class="enlace-flecha enlace-flecha--sale" href="#contacto"
-                 data-wa="Hola BOGA, ¿me pasan la ubicación de la tienda en Santa Cruz?">
-                <span aria-hidden="true">Ubicación</span>
+              <dd>Av. Los Cusis, Macororó 13/14</dd>
+              <dd class="sedes__enlace"><a class="enlace-flecha enlace-flecha--sale" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Los%20Cusis%2C%20Macoror%C3%B3%2013%2C%20Santa%20Cruz%20de%20la%20Sierra%2C%20Bolivia" target="_blank" rel="noopener">
+                <span aria-hidden="true">Cómo llegar</span>
                 <svg class="flecha" viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M1 8L8 1M2.5 1H8v5.5"/></svg>
-                <span class="sr">Ubicación de Santa Cruz (abre Instagram)</span>
+                <span class="sr">Cómo llegar a la tienda de Santa Cruz (abre Google Maps)</span>
               </a></dd>
             </div>
             <div>
               <dt>Cochabamba</dt>
-              <dd>Atención coordinada · ubicación por mensaje</dd>
-              <dd class="sedes__enlace"><a class="enlace-flecha enlace-flecha--sale" href="#contacto"
-                 data-wa="Hola BOGA, ¿me pasan la ubicación en Cochabamba?">
-                <span aria-hidden="true">Ubicación</span>
+              <dd>Hupermall, planta baja</dd>
+              <dd class="sedes__enlace"><a class="enlace-flecha enlace-flecha--sale" href="https://www.google.com/maps/search/?api=1&amp;query=Hupermall%2C%20Cochabamba%2C%20Bolivia" target="_blank" rel="noopener">
+                <span aria-hidden="true">Cómo llegar</span>
                 <svg class="flecha" viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M1 8L8 1M2.5 1H8v5.5"/></svg>
-                <span class="sr">Ubicación de Cochabamba (abre Instagram)</span>
+                <span class="sr">Cómo llegar a la tienda de Cochabamba (abre Google Maps)</span>
               </a></dd>
             </div>
           </dl>
@@ -213,11 +219,11 @@
   <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
     <img class="contacto__logo" src="img/logo-crema.png" alt="" width="290" height="90">
     <h2 id="contacto-titulo">Habla directo con la tienda.</h2>
-    <p class="contacto__bajada">Tallas, disponibilidad y ubicación por mensaje.</p>
+    <p class="contacto__bajada">Tallas, precios y disponibilidad por mensaje.</p>
     <div class="contacto__intenciones" role="group" aria-label="¿Qué quieres saber?">
       <button type="button" class="chip-intencion" data-intencion="colores-precios">Colores y precios de hoy</button>
       <button type="button" class="chip-intencion" data-intencion="talla">Ayuda con mi talla</button>
-      <button type="button" class="chip-intencion" data-intencion="ubicacion-horarios">Ubicación y horarios</button>
+      <button type="button" class="chip-intencion" data-intencion="horarios">Horarios de atención</button>
     </div>
     <div class="portada__acciones">
       <a class="boton boton--crema" data-wa="Hola BOGA, vi la web y quiero que me ayuden a elegir." data-canal href="#contacto">Escribir por WhatsApp</a>
@@ -248,7 +254,7 @@
       </div>
       <fieldset class="grupo"><legend>¿Cómo te gusta que quede?</legend><div class="chips"><label><input type="radio" name="ajuste" value="al cuerpo"><span>Al cuerpo</span></label><label><input type="radio" name="ajuste" value="clásico"><span>Clásico</span></label><label><input type="radio" name="ajuste" value="holgado"><span>Holgado</span></label></div></fieldset>
     </details>
-    <label class="campo"><span>Color preferido <small>(opcional)</small></span><input name="color" type="text" maxlength="40" placeholder="Ej. negro, arena, el de la foto" autocomplete="off"></label>
+    <label class="campo"><span>Color preferido <small>(opcional)</small></span><input name="color" type="text" list="lista-colores" maxlength="40" placeholder="Ej. negro, arena, el de la foto" autocomplete="off"></label><datalist id="lista-colores"></datalist>
     <fieldset class="grupo"><legend>Cantidad</legend><div class="cantidad"><button type="button" data-menos aria-label="Una menos">−</button><output name="cant" aria-live="polite">1</output><button type="button" data-mas aria-label="Una más">+</button></div></fieldset>
     <div class="modal__acciones"><button class="boton boton--crema" value="ok">Agregar a mi selección</button><button class="boton boton--claro" value="cancelar" formnovalidate>Cancelar</button></div>
   </form>
@@ -300,9 +306,9 @@
 <dialog class="modal" id="modal-copiar" aria-labelledby="cp-titulo">
   <form method="dialog" class="modal__caja">
     <h2 id="cp-titulo" class="modal__titulo">Tu mensaje está listo</h2>
-    <p class="modal__nota">Cópialo y pégalo en el chat de BOGA que se abrió.</p>
+    <p class="modal__nota" data-copiar-nota></p>
     <textarea class="copiar__texto" rows="7" readonly data-copiar-texto></textarea>
-    <div class="modal__acciones"><button class="boton boton--crema" type="button" data-copiar>Copiar mensaje</button><button class="boton boton--claro" value="cancelar">Listo</button></div>
+    <div class="modal__acciones"><button class="boton boton--crema" type="button" data-copiar>Copiar y abrir el chat</button><button class="boton boton--claro" value="cancelar">Volver</button></div>
   </form>
 </dialog>
 <div class="aviso" role="status" aria-live="polite" popover="manual" data-aviso></div>

@@ -34,7 +34,7 @@ prueba('mejoras', 'barra fija: no en escritorio', { ancho: 1440, almacen: SEL2 }
   afirmar(!visible(css, $('[data-barra-seleccion]')), 'en escritorio ya está "Selección (n)" arriba');
 });
 
-const INTENCIONES = ['Colores y precios de hoy', 'Ayuda con mi talla', 'Ubicación y horarios'];
+const INTENCIONES = ['Colores y precios de hoy', 'Ayuda con mi talla', 'Horarios de atención'];
 
 prueba('mejoras', 'contacto: tres botones de intención', { ancho: 390 }, ({ $$, caja }) => {
   const bs = $$('#contacto [data-intencion]');
@@ -43,22 +43,38 @@ prueba('mejoras', 'contacto: tres botones de intención', { ancho: 390 }, ({ $$,
   bs.forEach(b => afirmar(caja(b).right <= 390, b.textContent + ' se sale de la pantalla'));
 });
 
-prueba('mejoras', 'contacto: la intención viaja en el mensaje con la selección', { ancho: 390, almacen: SEL2 }, async ({ $$, win, esperar, capturarOpen }) => {
-  let copiado = '';
-  win.navigator.clipboard.writeText = t => { copiado = String(t); return Promise.resolve(); };
+prueba('mejoras', 'contacto: la intención viaja en el mensaje con la selección', { ancho: 390, almacen: SEL2 }, async ({ $, $$, doc, esperar, capturarOpen }) => {
   const llamadas = capturarOpen();
   $$('#contacto [data-intencion]')[1].click(); await esperar(150);
+  const copiado = $('[data-copiar-texto]').value;
+  doc.execCommand = () => true; $('[data-copiar]').click();
   afirmar(llamadas.length > 0 && String(llamadas[0][0]).startsWith('https://ig.me/m/boga.men'), 'debe abrir el chat de Instagram');
   afirmar(/talla/i.test(copiado), 'el mensaje debe hablar de talla: ' + copiado);
   afirmar(copiado.includes('Camisas 100% lino'), 'el mensaje debe adjuntar la selección guardada: ' + copiado);
   afirmar(!/más información/i.test(copiado), 'nada de "más información"');
 });
 
-prueba('mejoras', 'contacto: sin selección, el mensaje igual es concreto', { ancho: 390 }, async ({ $$, win, esperar, capturarOpen }) => {
-  let copiado = '';
-  win.navigator.clipboard.writeText = t => { copiado = String(t); return Promise.resolve(); };
+prueba('mejoras', 'contacto: sin selección, el mensaje igual es concreto', { ancho: 390 }, async ({ $, $$, esperar, capturarOpen }) => {
   capturarOpen();
   $$('#contacto [data-intencion]')[2].click(); await esperar(150);
-  afirmar(/ubicaci|horario/i.test(copiado), 'debe preguntar ubicación/horarios: ' + copiado);
+  const copiado = $('[data-copiar-texto]').value;
+  afirmar(/horario/i.test(copiado), 'debe preguntar horarios: ' + copiado);
   afirmar(!/cita/i.test(copiado), 'sin la palabra "cita"');
+});
+
+prueba('mejoras', 'envío: si no se puede copiar, no salta al chat', { ancho: 390, almacen: SEL2 }, async ({ $, doc, esperar, capturarOpen }) => {
+  const llamadas = capturarOpen(); doc.execCommand = () => false;
+  $('[data-enviar]').click(); await esperar(100);
+  $('[data-copiar]').click(); await esperar(100);
+  igual(llamadas.length, 0, 'sin copiar, el chat se abriría vacío');
+  afirmar(/mantén presionado/i.test($('[data-copiar-nota]').textContent), 'debe explicar cómo copiar: ' + $('[data-copiar-nota]').textContent);
+  $('[data-copiar]').click(); await esperar(100);
+  igual(llamadas.length, 1, 'el segundo toque abre el chat');
+});
+
+prueba('mejoras', 'catálogo: el modal ofrece solo las tallas de la prenda', { ancho: 390 }, async ({ $, $$, esperar }) => {
+  const b = $('#coleccion [data-linea]'); b.dataset.tallas = '38|40'; b.dataset.colores = 'Negro|Arena';
+  b.click(); await esperar(100);
+  igual($$('#form-linea input[name="talla"]').map(i => i.value).join('|'), '38|40|Prefiero asesoría', 'tallas');
+  igual($$('#lista-colores option').map(o => o.value).join('|'), 'Negro|Arena', 'colores sugeridos');
 });

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "basicas", "nombre": "Básicas de algodón pima", "etiqueta": "Básicas", "tela": "Algodón pima",
+    "precio": null, "tallas": ["S", "M", "L", "XL"], "colores": [],
+    "foto": "img/caminando.webp", "disponible": true, "extra": { "Calce": "Al cuerpo, clásico u holgado" }
+  },
+  {
+    "id": "camisas", "nombre": "Camisas 100% lino", "etiqueta": "Camisas", "tela": "Lino 100%",
+    "precio": null, "tallas": ["S", "M", "L", "XL"], "colores": [],
+    "foto": null, "disponible": true, "extra": { "Para": "El día a día o una ocasión" }
+  }
+]

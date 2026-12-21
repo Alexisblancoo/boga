@@ -46,6 +46,9 @@ prueba('portada', 'portada: botón para escribir', { ancho: 390 }, ({ $, $$, caj
   afirmar(!/cita/i.test(b.textContent + (b.dataset.wa || '')), 'sin la palabra "cita"');
   let abierto = ''; win.open = u => { abierto = String(u); return null; };
   b.click();
+  afirmar(!/más información/i.test(b.dataset.wa), 'el mensaje debe ser concreto');
+  b.ownerDocument.execCommand = () => true;
+  $('[data-copiar]').click();
   afirmar(abierto.includes('ig.me/m/boga.men'), 'al tocarlo debe abrir el chat de Instagram, abrió: ' + abierto);
 });
 

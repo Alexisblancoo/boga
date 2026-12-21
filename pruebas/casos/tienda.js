@@ -19,25 +19,19 @@ prueba('tienda', 'tienda: foto recortada', { ancho: 390 }, async ({ $, css, caja
   verificar();
 });
 
-prueba('tienda', 'tienda: sedes', { ancho: 390 }, ({ $, $$ }) => {
-  const enlaces = $$('#tienda a[data-wa]');
-  igual(JSON.stringify(enlaces.map(a => a.dataset.wa)), JSON.stringify([
-    'Hola BOGA, ¿me pasan la ubicación de la tienda en Santa Cruz?',
-    'Hola BOGA, ¿me pasan la ubicación en Cochabamba?'
-  ]), 'data-wa');
-  enlaces.forEach((a, i) => {
-    afirmar(a.classList.contains('enlace-flecha--sale'), 'clase de enlace ' + (i + 1));
-    const sr = a.querySelector('.sr');
-    afirmar(sr && sr.textContent.includes('(abre Instagram)'), 'texto oculto ' + (i + 1));
+// Direcciones tomadas del perfil de @boga.men (21/12/2026).
+prueba('tienda', 'tienda: sedes con dirección y mapa', { ancho: 390 }, ({ $$, caja }) => {
+  const dd = $$('#tienda .sedes dd:not(.sedes__enlace)').map(e => e.textContent.trim());
+  igual(JSON.stringify(dd), JSON.stringify(['Av. Los Cusis, Macororó 13/14', 'Hupermall, planta baja']), 'direcciones');
+  const enlaces = $$('#tienda .sedes a');
+  igual(enlaces.length, 2, 'un enlace por sede');
+  enlaces.forEach((e, i) => {
+    afirmar(e.href.startsWith('https://www.google.com/maps/search/?api=1&query='), 'mapa ' + i + ': ' + e.href);
+    igual(e.target, '_blank', 'pestaña nueva');
+    afirmar(e.querySelector('.sr').textContent.includes('(abre Google Maps)'), 'texto oculto ' + i);
+    afirmar(caja(e).height >= 44, 'alto táctil ' + i);
   });
   igual($$('#tienda .boton').length, 0, 'no debe haber botones');
-});
-
-prueba('tienda', 'tienda: ubicación abre Instagram', { ancho: 390 }, async ({ $, capturarOpen, esperar }) => {
-  const llamadas = capturarOpen();
-  $('#tienda a[data-wa]').click();
-  await esperar(100);
-  afirmar(llamadas.some(l => String(l[0]).startsWith('https://ig.me/m/boga.men')), 'no se abrió Instagram');
 });
 
 prueba('tienda', 'tienda: escritorio 38/62', { ancho: 1440 }, ({ $, caja }) => {

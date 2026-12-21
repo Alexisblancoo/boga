@@ -32,6 +32,11 @@ prueba('flujo', 'flujo: enviar intenta abrir Instagram', { ancho: 390, almacen: 
   await esperar(100);
   $('[data-enviar]').click();
   await esperar(100);
+  igual(llamadas.length, 0, 'no debe saltar al chat antes de mostrar el mensaje');
+  afirmar($('#modal-copiar').open, 'debe mostrar el mensaje armado');
+  $('#modal-copiar').ownerDocument.execCommand = () => true;
+  $('[data-copiar]').click();
+  await esperar(100);
   afirmar(llamadas.length > 0, 'no se llamó a open');
   afirmar(String(llamadas[0][0]).startsWith('https://ig.me/m/boga.men'), 'primera llamada: ' + llamadas[0][0]);
 });
