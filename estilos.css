@@ -405,6 +405,25 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
   .tienda .sedes dd { margin: 0; }
 }
 
+/* ===== Sección: Síguenos (Tarea 10) ===== */
+/* Síguenos */
+.siguenos { background: var(--crema); color: var(--negro); border-top: var(--filete); padding: var(--sec) max(var(--borde), calc((100% - var(--contenedor)) / 2)); }
+.siguenos__grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.siguenos__celda { display: block; aspect-ratio: 4 / 5; height: 100%; overflow: hidden; text-decoration: none; color: inherit; }
+.siguenos__celda img { width: 100%; height: 100%; object-fit: cover; transition: opacity var(--d-flecha) var(--ease-estandar); }
+.siguenos__celda--texto { display: flex; flex-direction: column; justify-content: space-between; padding: var(--e16); background: var(--papel); color: var(--negro); }
+.siguenos__frase { margin: 0; font: 400 var(--t-material)/1.12 var(--serif); letter-spacing: 0; }
+.siguenos__usuario { font: 500 var(--t-etiqueta)/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--negro); transition: color var(--d-flecha) var(--ease-estandar); }
+.siguenos__celda:hover img, .siguenos__celda:focus-visible img { opacity: .88; }
+.siguenos:has(.siguenos__celda:hover, .siguenos__celda:focus) .cabecera__accion,
+.siguenos:has(.siguenos__celda:hover, .siguenos__celda:focus) .cabecera__accion .flecha,
+.siguenos__celda--texto:hover .siguenos__usuario,
+.siguenos__celda--texto:focus-visible .siguenos__usuario { color: var(--bordo-acento); }
+.siguenos .cabecera__accion { min-height: 0; padding: 16px 0; margin: -16px 0; }
+.siguenos__grilla li.cortina.visto { clip-path: inset(-6px); }
+@media (min-width: 768px) { .siguenos__grilla { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+@media (min-width: 1024px) { .siguenos__celda--texto { padding: var(--e24); } }
+
 /* Diálogos */
 dialog { padding: 0; border: 0; color: var(--crema); background: var(--negro); max-width: none; max-height: none; }
 dialog::backdrop { background: rgba(15,13,11,.65); }
