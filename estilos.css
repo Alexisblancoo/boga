@@ -601,3 +601,8 @@ html.calma .cita__foto { animation-play-state: paused; }
 
 /* Portada: botón para escribir (área táctil de 44 px) */
 #inicio .portada__acciones [data-wa] { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ===== Botones de intención (contacto) ===== */
+.contacto__intenciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.chip-intencion { min-height: 44px; padding: 0 16px; border: 1px solid rgba(239, 232, 220, .3); background: transparent; color: var(--crema); font: 400 .8rem/1 var(--sans); white-space: nowrap; cursor: pointer; transition: border-color .24s; }
+.chip-intencion:hover, .chip-intencion:focus-visible { border-color: var(--crema); }

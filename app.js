@@ -65,6 +65,19 @@ let calce = {}; try { const g = JSON.parse(localStorage.getItem(CLAVE_CALCE)); i
 const calceTxt = () => { const p = []; if (calce.altura) p.push(calce.altura + ' cm'); if (calce.peso) p.push(calce.peso + ' kg'); if (calce.ajuste) p.push('calce ' + calce.ajuste); return p.length ? 'Mi calce: ' + p.join(', ') : ''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// ---------- Botones de intención (contacto) ----------
+const INTENCIONES = {
+  'colores-precios': 'Hola BOGA, ¿qué colores y precios tienen hoy?',
+  'talla': 'Hola BOGA, ¿me ayudan con mi talla?',
+  'ubicacion-horarios': 'Hola BOGA, ¿dónde están y en qué horarios atienden?'
+};
+$$('[data-intencion]').forEach(b => b.addEventListener('click', () => {
+  let texto = INTENCIONES[b.dataset.intencion] || '';
+  if (items.length) texto += '\nMi selección:\n' + items.map(i => `• ${i.cant}x ${i.linea} — ${tallaTxt(i.talla)}${i.color ? ' — ' + i.color : ''}`).join('\n');
+  if (calceTxt()) texto += '\n' + calceTxt();
+  enviar(texto);
+}));
+
 function pintar() {
   const n = total();
   $$('[data-contador]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
