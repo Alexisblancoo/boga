@@ -166,15 +166,6 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 .cita__foto { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
 @media (max-width: 767px) { .cita__foto { aspect-ratio: 4 / 5; min-height: 0; } }
 
-.tienda { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding: clamp(80px, 12vw, 150px) var(--borde); }
-.tienda__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.tienda__fotos img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
-.sedes { margin: 2rem 0 2.4rem; display: grid; gap: 1.4rem; }
-.sedes div { border-top: 1px solid var(--papel); padding-top: 1rem; }
-.sedes dt { font: 400 1.6rem/1.1 var(--serif); }
-.sedes dd { margin: .3rem 0 0; color: var(--tinta); }
-@media (max-width: 860px) { .tienda { grid-template-columns: 1fr; } }
-
 .contacto { background: var(--negro); color: var(--crema); text-align: center; padding: clamp(90px, 14vw, 170px) var(--borde); display: grid; justify-items: center; gap: 2.2rem; }
 .contacto__logo { width: clamp(150px, 22vw, 240px); height: auto; opacity: .95; }
 .contacto h2 { max-width: 16ch; font-size: clamp(2rem, 4.6vw, 3.4rem); }
@@ -193,8 +184,6 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 }
 
 /* ===== Fase 1: arreglos de lo "sobresalido" (debate Codex + Gemini) ===== */
-.tienda__fotos { align-self: center; }
-.tienda__fotos img { outline: 1px solid rgba(15,13,11,.08); outline-offset: -1px; }
 .cita__foto { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); max-height: 760px; }
 @media (max-width: 767px) {
   .contacto .portada__acciones { margin: 0 auto; width: 100%; }
@@ -394,6 +383,28 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
   .cita__cuerpo { max-width: 46ch; }
 }
 
+/* ===== Sección: La tienda (Tarea 9) ===== */
+.tienda { background: var(--crema); color: var(--negro); border-top: var(--filete); padding: var(--sec) 0; }
+.tienda__interior { width: min(var(--contenedor), calc(100% - 2 * var(--borde))); margin-inline: auto; }
+.tienda .panel { padding-top: 0; }
+.tienda .panel__img { display: flex; flex-direction: column; justify-content: flex-end; }
+.tienda .panel__img img { width: 100%; max-width: 360px; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 100%; }
+.tienda .panel__texto { gap: var(--e24); }
+.tienda .panel__frase { font: 400 var(--t-nombre)/1.08 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; text-wrap: balance; }
+.tienda .sedes { margin: 0; display: grid; gap: 0; }
+.tienda .sedes > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "sede enlace" "descripcion descripcion"; column-gap: var(--e16); align-items: center; padding: 12px 0; border-top: var(--filete); }
+.tienda .sedes dt { grid-area: sede; font: 400 var(--t-material)/1.12 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.tienda .sedes dd { grid-area: descripcion; margin: var(--e8) 0 0; color: var(--tinta); font: 400 var(--t-ficha)/1.5 var(--sans); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; }
+.tienda .sedes .sedes__enlace { display: contents; }
+.tienda .sedes .enlace-flecha { grid-area: enlace; justify-self: end; min-height: 44px; }
+@media (min-width: 1024px) {
+  .tienda .panel { border-top: var(--filete); }
+  .tienda .panel__texto { gap: 0; }
+  .tienda .panel__frase { margin-bottom: var(--e48); }
+  .tienda .sedes > div { grid-template-columns: 12rem minmax(0, 1fr) auto; grid-template-areas: "sede descripcion enlace"; column-gap: var(--e24); padding: 14px 0; }
+  .tienda .sedes dd { margin: 0; }
+}
+
 /* Diálogos */
 dialog { padding: 0; border: 0; color: var(--crema); background: var(--negro); max-width: none; max-height: none; }
 dialog::backdrop { background: rgba(15,13,11,.65); }
@@ -484,7 +495,6 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
     repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 2px, transparent 2px 7px),
     radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.35), transparent 60%); }
 .tela span { font: 400 clamp(2.6rem, 6vw, 4.4rem)/.95 var(--serif); color: var(--negro); text-align: center; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
-.tienda__fotos { grid-template-columns: 1fr; max-width: 520px; }
 
 /* Perfil de calce */
 .calce { border: 1px solid rgba(239,232,220,.18); padding: 14px 16px; }
@@ -539,9 +549,6 @@ html.calma .cita__foto { animation-play-state: paused; }
   /* En tienda: foto apaisada y texto apretado */
   .cita__foto { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 30%; }
 
-  .tienda { padding: 64px 20px; gap: 28px; }
-  .tienda__fotos img { aspect-ratio: 4 / 3; }
-  .sedes dd { font-size: .9rem; }
   .contacto { padding: 72px 20px; gap: 1.6rem; }
   .contacto__logo { width: 150px; height: auto; }
 
