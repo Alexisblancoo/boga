@@ -166,14 +166,6 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 .cita__foto { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
 @media (max-width: 767px) { .cita__foto { aspect-ratio: 4 / 5; min-height: 0; } }
 
-.contacto { background: var(--negro); color: var(--crema); text-align: center; padding: clamp(90px, 14vw, 170px) var(--borde); display: grid; justify-items: center; gap: 2.2rem; }
-.contacto__logo { width: clamp(150px, 22vw, 240px); height: auto; opacity: .95; }
-.contacto h2 { max-width: 16ch; font-size: clamp(2rem, 4.6vw, 3.4rem); }
-.contacto .portada__acciones { justify-content: center; }
-
-.pie { background: var(--negro); color: rgba(239,232,220,.6); border-top: 1px solid rgba(239,232,220,.12); padding: 28px var(--borde) calc(28px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; font-size: .82rem; letter-spacing: .06em; }
-.pie img { width: 80px; height: auto; }
-.pie__chico { margin-left: auto; }
 
 /* Aparición suave al hacer scroll */
 .aparece { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -186,10 +178,7 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 /* ===== Fase 1: arreglos de lo "sobresalido" (debate Codex + Gemini) ===== */
 .cita__foto { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); max-height: 760px; }
 @media (max-width: 767px) {
-  .contacto .portada__acciones { margin: 0 auto; width: 100%; }
   .cita__foto { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
-  .pie { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .pie__chico { margin-left: 0; }
 }
 
 /* ===== Sección: Barra y cajón (Tarea 3) ===== */
@@ -424,6 +413,29 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 @media (min-width: 768px) { .siguenos__grilla { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
 @media (min-width: 1024px) { .siguenos__celda--texto { padding: var(--e24); } }
 
+
+/* ===== Sección: Contacto y pie (Tarea 11) ===== */
+.contacto { background: var(--negro); color: var(--crema); text-align: center; padding: var(--pausa) var(--borde); display: grid; justify-items: center; gap: 0; }
+.contacto__logo { width: 150px; height: auto; }
+.contacto h2 { max-width: 16ch; margin-top: var(--e32); font: 400 var(--t-frase)/1.06 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.contacto__bajada { max-width: 38ch; margin-top: var(--e16); font: 300 var(--t-cuerpo)/1.6 var(--sans); color: var(--crema-72); }
+.contacto .portada__acciones { justify-content: center; margin-top: var(--e32); }
+@media (min-width: 1024px) {
+  .contacto__logo { width: 240px; }
+  .contacto h2 { max-width: none; margin-top: var(--e48); }
+  .contacto__bajada { max-width: 46ch; margin-top: var(--e16); }
+  .contacto .portada__acciones { margin-top: var(--e48); }
+}
+.pie { background: var(--negro); color: var(--crema-72); border-top: var(--filete-oscuro); padding: 28px var(--borde) calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--e12); font: 400 var(--t-etiqueta)/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; font-variant-numeric: lining-nums tabular-nums; }
+.pie img { width: 76px; height: auto; }
+.pie__chico { margin-left: 0; }
+@media (min-width: 1024px) {
+  .pie { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .pie img { width: 80px; }
+  .pie__chico { margin-left: auto; }
+}
+
+
 /* Diálogos */
 dialog { padding: 0; border: 0; color: var(--crema); background: var(--negro); max-width: none; max-height: none; }
 dialog::backdrop { background: rgba(15,13,11,.65); }
@@ -497,7 +509,7 @@ dialog.panel.saliendo { animation: retirar .26s cubic-bezier(.4,0,1,1) forwards;
 }
 
 /* Fondos oscuros: el khaki original se lee bien */
-.contacto .sobre, .pie .sobre, dialog .sobre { color: var(--khaki); }
+dialog .sobre { color: var(--khaki); }
 .chip--ancho { flex: 1 1 auto; }
 .chip--ancho span { width: 100%; justify-content: center; }
 .aviso:popover-open { inset: auto; position: fixed; left: 50%; top: 84px; margin: 0; border: 0; }
@@ -568,8 +580,6 @@ html.calma .cita__foto { animation-play-state: paused; }
   /* En tienda: foto apaisada y texto apretado */
   .cita__foto { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 30%; }
 
-  .contacto { padding: 72px 20px; gap: 1.6rem; }
-  .contacto__logo { width: 150px; height: auto; }
 
   /* Tacto: chips y cantidades a 48 px, controles chicos y "Quitar" a 44 px */
   .chips span { height: 48px; }
@@ -593,7 +603,6 @@ html.calma .cita__foto { animation-play-state: paused; }
 
 /* Validación Gemini (celular) */
 @media (max-width: 767px) {
-  .contacto .portada__acciones { align-items: center; }
   .cita__marco { aspect-ratio: 1 / 1; }
   .cita__foto { object-position: 50% 18%; }
 }
