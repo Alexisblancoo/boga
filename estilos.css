@@ -606,3 +606,23 @@ html.calma .cita__foto { animation-play-state: paused; }
 .contacto__intenciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
 .chip-intencion { min-height: 44px; padding: 0 16px; border: 1px solid rgba(239, 232, 220, .3); background: transparent; color: var(--crema); font: 400 .8rem/1 var(--sans); white-space: nowrap; cursor: pointer; transition: border-color .24s; }
 .chip-intencion:hover, .chip-intencion:focus-visible { border-color: var(--crema); }
+/* ===== Barra fija con la selección (celular) ===== */
+.barra-seleccion { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; }
+.barra-seleccion button {
+  display: block; width: 100%; min-height: 52px; padding: 15px 16px;
+  background: var(--negro); color: var(--crema);
+  border: 1px solid rgba(239, 232, 220, .18); border-radius: 0;
+  font: 500 .75rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  font-variant-numeric: lining-nums tabular-nums; text-align: center; cursor: pointer;
+  box-shadow: 0 12px 26px rgba(15, 13, 11, .3);
+  transition: background-color var(--d-flecha) var(--ease-estandar), color var(--d-flecha) var(--ease-estandar);
+}
+.barra-seleccion button strong { font-weight: 500; }
+.barra-seleccion button:hover, .barra-seleccion button:focus-visible { background: #1D1916; }
+.barra-seleccion button:active { background: #241F1B; }
+.barra-seleccion[hidden] { display: none; }
+@media (min-width: 1024px) { .barra-seleccion { display: none !important; } }
+/* Que no tape el último botón del pie mientras la barra esté visible */
+@media (max-width: 1023.98px) { body:has(.barra-seleccion:not([hidden])) { padding-bottom: 76px; } }
+@keyframes barra-seleccion-entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .barra-seleccion { animation: barra-seleccion-entra 200ms var(--ease-salida) both; } }

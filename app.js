@@ -77,9 +77,12 @@ $$('[data-intencion]').forEach(b => b.addEventListener('click', () => {
   if (calceTxt()) texto += '\n' + calceTxt();
   enviar(texto);
 }));
+const barraSeleccion = $('[data-barra-seleccion]');
 
 function pintar() {
   const n = total();
+  barraSeleccion.hidden = n === 0;
+  $('[data-barra-n]').textContent = n === 1 ? '1 prenda' : n + ' prendas';
   $$('[data-contador]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
   $('[data-abrir-bolsa]').setAttribute('aria-label', `Tu selección, ${n} ${n === 1 ? 'prenda' : 'prendas'}`);
   $('[data-vacio]').hidden = n > 0; $('[data-pie]').hidden = n === 0;
@@ -131,7 +134,7 @@ fLinea.addEventListener('submit', e => {
 
 // Panel
 const panel = $('#panel-bolsa');
-$$('[data-abrir-bolsa]').forEach(b => b.addEventListener('click', () => { pintar(); abrir(panel); }));
+$$('[data-abrir-bolsa], [data-abrir-bolsa-fija]').forEach(b => b.addEventListener('click', () => { pintar(); abrir(panel); }));
 $('[data-cerrar]').addEventListener('click', () => cerrar(panel));
 $('[data-enviar]').addEventListener('click', () => {
   if (!items.length) return;
