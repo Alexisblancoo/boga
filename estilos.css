@@ -436,6 +436,23 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 }
 
 
+/* ===== Sección: Modal de talla (Tarea 12) ===== */
+/* Modal de talla: pie fijo */
+#modal-linea .modal__caja {
+  padding-bottom: 0;
+  scroll-padding-bottom: 140px;
+}
+#modal-linea .modal__acciones {
+  position: sticky; bottom: 0; z-index: 1;
+  background: var(--negro); border-top: var(--filete-oscuro);
+  padding: 14px 28px calc(14px + env(safe-area-inset-bottom));
+  margin: 0 -28px 0;
+}
+@media (min-width: 768px) {
+  #modal-linea .modal__caja { max-height: calc(100dvh - 48px); overflow-y: auto; }
+  dialog.panel { border-left: 1px solid rgba(206,195,175,.18); }
+}
+
 /* Diálogos */
 dialog { padding: 0; border: 0; color: var(--crema); background: var(--negro); max-width: none; max-height: none; }
 dialog::backdrop { background: rgba(15,13,11,.65); }
@@ -464,7 +481,7 @@ dialog::backdrop { background: rgba(15,13,11,.65); }
 .cantidad--chica button { width: 36px; height: 36px; }
 
 /* Panel lateral */
-dialog.panel { margin: 0 0 0 auto; height: 100dvh; width: min(420px, 100vw); border-left: 1px solid rgba(206,195,175,.18); }
+dialog.panel { margin: 0 0 0 auto; height: 100dvh; width: min(420px, 100vw); }
 .panel__caja { height: 100%; display: flex; flex-direction: column; padding: 24px; gap: 20px; overflow-y: auto; }
 .panel__cabeza { display: flex; justify-content: space-between; align-items: center; }
 .panel__cabeza h2 { font-size: 2rem; }
