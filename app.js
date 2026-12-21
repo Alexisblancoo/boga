@@ -26,7 +26,12 @@ function enviar(texto) {
   open(`https://ig.me/m/${TIENDA.instagram}`, '_blank', 'noopener');
   copia.then(() => avisar('Mensaje copiado. Pégalo en el chat de @' + TIENDA.instagram), aMano);
 }
-$('[data-copiar]').addEventListener('click', () => { const t = $('[data-copiar-texto]'); t.focus(); t.select(); t.setSelectionRange(0, 99999); try { document.execCommand('copy'); avisar('Copiado'); } catch {} });
+// Copiar a mano: execCommand puede devolver false sin lanzar error; solo avisamos "Copiado" si de verdad copió
+$('[data-copiar]').addEventListener('click', () => {
+  const t = $('[data-copiar-texto]'); t.focus(); t.select(); t.setSelectionRange(0, 99999);
+  let copiado = false; try { copiado = document.execCommand('copy'); } catch {}
+  avisar(copiado ? 'Copiado' : 'Mantén presionado el texto para copiarlo');
+});
 
 // Enlaces simples con mensaje fijo (ubicación, contacto)
 $$('[data-wa]').forEach(a => {
@@ -87,7 +92,7 @@ $$('[data-linea]').forEach(b => b.addEventListener('click', () => {
   fLinea.reset(); fLinea.cant.value = 1;
   fLinea.altura.value = calce.altura || ''; fLinea.peso.value = calce.peso || '';
   if (calce.ajuste) { const r = fLinea.querySelector(`[name="ajuste"][value="${calce.ajuste}"]`); if (r) r.checked = true; }
-  $('[data-calce]').open = !calceTxt();
+  $('[data-calce]').open = false; // Siempre cerrado: es opcional; lo guardado ya se precargó en los campos
   abrir(mLinea);
 }));
 fLinea.addEventListener('click', e => {

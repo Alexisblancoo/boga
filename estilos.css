@@ -365,6 +365,10 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
   .barra { padding-top: 12px; padding-bottom: 12px; }
   .barra .boton--fino { min-height: 36px; height: 36px; padding: 0 12px; font-size: .62rem; letter-spacing: .12em; border-color: rgba(239,232,220,.3); }
   .barra [data-abrir-bolsa] { width: 36px; height: 36px; }
+  /* Se siguen viendo de 36 px, pero el área tocable llega a 44+ px con un ::after invisible
+     (inset negativo que no alcanza ni el logo ni al otro botón: el hueco entre ellos es de 8-10 px) */
+  .barra .boton--fino, .barra [data-abrir-bolsa] { position: relative; }
+  .barra .boton--fino::after, .barra [data-abrir-bolsa]::after { content: ""; position: absolute; inset: -5px; background: transparent; }
   .contacto .portada__acciones { align-items: center; }
   .flotante { background: var(--negro); color: var(--crema); height: 44px; padding: 0 16px; font-size: .66rem; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
   .linea::after { background: linear-gradient(to top, rgba(12,10,9,.82) 0%, rgba(12,10,9,.3) 48%, transparent 100%); }
