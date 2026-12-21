@@ -50,9 +50,25 @@ prueba('base', 'base: cabecera con línea', { ancho: 390 }, ({ doc, css }) => {
   const h = main.querySelector('.cabecera');
   igual(css(h, 'background-color', '::after'), 'rgb(181, 170, 152)', 'línea de la cabecera');
   igual(css(h, 'height', '::after'), '1px', 'alto de la línea de la cabecera');
-  igual(css(h.querySelector('h2'), 'font-weight'), '300', 'font-weight del título de sección');
+  igual(css(h.querySelector('h2'), 'font-weight'), '400', 'font-weight del título de sección');
 });
 
 prueba('base', 'base: botón sin radio', { ancho: 390 }, ({ css }) => {
   igual(css('.boton', 'border-radius'), '0px', 'border-radius de .boton');
 });
+
+for (const ancho of [390, 1440]) {
+  prueba('base', 'tipografía: jerarquía y tamaños legibles en ' + ancho, { ancho }, ({ $$, win, css }) => {
+    const px = s => parseFloat(css(s, 'font-size'));
+    afirmar(px('#portada-titulo') > px('.titulo-seccion'), 'la portada manda');
+    afirmar(px('.titulo-seccion') > px('#coleccion .nombre'), 'el título de sección debe ser mayor que el nombre de la prenda');
+    $$('main *, .barra *, .pie *, dialog *').forEach(e => {
+      if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+      if (e.closest('.bolsa-btn__n')) return; // insignia con el número
+      const c = win.getComputedStyle(e), t = parseFloat(c.fontSize);
+      const que = e.tagName + '.' + e.className + ' "' + e.textContent.trim().slice(0, 24) + '"';
+      afirmar(t >= 12, que + ' mide ' + t + 'px');
+      if (t < 18) afirmar(+c.fontWeight >= 400, que + ' es demasiado fino: ' + c.fontWeight);
+    });
+  });
+}
