@@ -24,6 +24,9 @@ f.onload = () => {
   if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
   else w.scrollTo(0, 0);
   w.dispatchEvent(new Event('scroll'));
+  // ?clic=selector: abre un diálogo o panel antes de capturar.
+  const clic = q.get('clic');
+  if (clic) d.querySelector(clic)?.click();
 };
 f.src = '../index.html';
 </script>
