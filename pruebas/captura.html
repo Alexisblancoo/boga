@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Captura</title>
+<!-- Uso: pruebas/captura.html?ancho=390&alto=844&ancla=coleccion
+     Carga index.html en un iframe del ancho exacto y salta a la sección sin animación.
+     Lo usa el script de capturas del orquestador (Chrome sin ventana impone ~500 px de ancho mínimo). -->
+<style>html,body{margin:0;background:#fff}iframe{display:block;border:0}</style>
+<iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const f = document.getElementById('f');
+f.width = q.get('ancho') || 390; f.height = q.get('alto') || 844;
+f.onload = () => {
+  const d = f.contentDocument, w = f.contentWindow;
+  d.documentElement.style.scrollBehavior = 'auto';
+  const a = q.get('ancla');
+  const el = a && a !== 'inicio' ? d.getElementById(a) : null;
+  if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  else w.scrollTo(0, 0);
+  w.dispatchEvent(new Event('scroll'));
+};
+f.src = '../index.html';
+</script>
+</html>
