@@ -162,7 +162,7 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 
 /* ===== Sección: Barra y cajón (Tarea 3) ===== */
 .barra { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--barra-alto); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 var(--borde); color: var(--crema); background: transparent; border-bottom: var(--filete-oscuro); transition: background-color var(--d-barra) var(--ease-estandar), color var(--d-barra) var(--ease-estandar), border-color var(--d-barra) var(--ease-estandar); }
-.barra::before { content: ""; position: absolute; inset: 0 0 auto; height: 96px; z-index: -1; background: linear-gradient(180deg, rgba(15, 13, 11, .52), transparent); pointer-events: none; transition: opacity var(--d-barra) var(--ease-estandar); }
+.barra::before { content: ""; position: absolute; inset: 0 0 auto; height: 96px; z-index: -1; background: linear-gradient(180deg, rgba(15, 13, 11, .74), rgba(15, 13, 11, .62) 48%, transparent); pointer-events: none; transition: opacity var(--d-barra) var(--ease-estandar); }
 .barra { --hover-barra: var(--papel); }
 .barra.solida { --hover-barra: var(--bordo-acento); }
 .barra:not(.solida) :focus-visible { outline-color: var(--khaki); }
