@@ -17,6 +17,8 @@ f.onload = () => {
   d.head.appendChild(s);
   // Las entradas al hacer scroll no se disparan en Chrome sin ventana: se muestran ya vistas.
   d.querySelectorAll('.aparece, .cortina, .entrada').forEach(el => el.classList.add('visto'));
+  // Las imágenes diferidas no alcanzan a cargar antes de la captura.
+  d.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
   const a = q.get('ancla');
   const el = a && a !== 'inicio' ? d.getElementById(a) : null;
   if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
