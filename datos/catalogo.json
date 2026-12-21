@@ -1,12 +1,42 @@
 [
   {
-    "id": "basicas", "nombre": "Básicas de algodón pima", "etiqueta": "Básicas", "tela": "Algodón pima",
-    "precio": null, "tallas": ["S", "M", "L", "XL"], "colores": [],
-    "foto": "img/caminando.webp", "disponible": true, "extra": { "Calce": "Al cuerpo, clásico u holgado" }
+    "id": "basicas",
+    "nombre": "Básicas de algodón pima",
+    "etiqueta": "Básicas",
+    "descripcion": "Fibra larga y suave al tacto, pensada para el uso diario.",
+    "tela": "Algodón pima",
+    "precio": null,
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [],
+    "foto": "img/caminando.webp",
+    "disponible": true,
+    "extra": {
+      "Calce": "Al cuerpo, clásico u holgado"
+    }
   },
   {
-    "id": "camisas", "nombre": "Camisas 100% lino", "etiqueta": "Camisas", "tela": "Lino 100%",
-    "precio": null, "tallas": ["S", "M", "L", "XL"], "colores": [],
-    "foto": null, "disponible": true, "extra": { "Para": "El día a día o una ocasión" }
+    "id": "camisas",
+    "nombre": "Camisas 100% lino",
+    "etiqueta": "Camisas",
+    "descripcion": "Fresco para el calor de Santa Cruz y con caída natural.",
+    "tela": "Lino 100%",
+    "precio": null,
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [],
+    "foto": null,
+    "disponible": true,
+    "extra": {
+      "Para": "El día a día o una ocasión"
+    }
   }
 ]

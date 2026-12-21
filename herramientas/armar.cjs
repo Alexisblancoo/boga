@@ -39,7 +39,7 @@ function leerPlanilla(texto, existe) {
     const disp = sinTildes(v('disponible') || 'si');
     if (!['si', 'no'].includes(disp)) errores.push(`${n}: disponible debe ser "sí" o "no", dice "${v('disponible')}"`);
     if (v('foto') && !existe(v('foto'))) errores.push(`${n}: no encuentro la foto "${v('foto')}"`);
-    prendas.push({ id, nombre, tela: v('tela'), precio, tallas: lista(v('tallas')), colores: lista(v('colores')), foto: v('foto') || null, disponible: disp === 'si' });
+    prendas.push({ id, nombre, tela: v('tela'), precio, tallas: lista(v('tallas')), colores: lista(v('colores')), foto: v('foto') || null, disponible: disp === 'si', ...(v('descripcion') && { descripcion: v('descripcion') }) });
   });
   if (!prendas.length && !errores.length) errores.push('La planilla no tiene prendas');
   return { prendas, errores };
@@ -61,7 +61,7 @@ function tarjetas(prendas) {
         <div class="panel__texto">
           <p class="etiqueta">${num} · ${esc(p.etiqueta || p.tela || 'BOGA')}</p>
           <h3 class="nombre">${esc(p.nombre)}</h3>
-          <dl class="ficha">
+${p.descripcion ? `          <p class="panel__desc">${esc(p.descripcion)}</p>\n` : ''}          <dl class="ficha">
 ${ficha.map(([a, b]) => `            <div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('\n')}
           </dl>
           <button class="enlace-flecha" type="button" data-linea="${esc(p.nombre)}" data-tallas="${esc(tallas.join('|'))}" data-colores="${esc(colores.join('|'))}">Armar selección ${FLECHA}</button>

@@ -19,7 +19,7 @@ prueba('coleccion', 'colección: fichas', { ancho: 390 }, ({ $, $$ }) => {
 });
 
 prueba('coleccion', 'colección: bajada', { ancho: 390 }, ({ $ }) => {
-  igual($('#coleccion .seccion__bajada').textContent.trim(), 'Elige y arma tu selección. Te confirmamos talla, color y precio por mensaje.', 'bajada');
+  igual($('#coleccion .seccion__bajada').textContent.trim(), 'La calidad se ve en los pequeños detalles. Arma tu selección y te confirmamos talla, color y precio por mensaje.', 'bajada');
 });
 
 prueba('coleccion', 'colección: foto abre su modal', { ancho: 390 }, async ({ $, esperar }) => {
@@ -60,7 +60,9 @@ async function quieto({ doc, esperar }) {
     await quieto(ctx);
     for (const id of ['#basicas', '#camisas']) {
       const nom = caja(id + ' .nombre'), fic = caja(id + ' .ficha'), enl = caja(id + ' .enlace-flecha');
-      cerca(fic.top - nom.bottom, 16, 1, id + ' nombre a ficha');
+      const des = caja(id + ' .panel__desc');
+      cerca(des.top - nom.bottom, 8, 1, id + ' nombre a descripción');
+      cerca(fic.top - des.bottom, 16, 1, id + ' descripción a ficha');
       cerca(enl.top - fic.bottom, ancho === 390 ? 32 : 48, 1, id + ' ficha a enlace');
     }
     const cab = caja('#coleccion .cabecera'), baj = caja('#coleccion .seccion__bajada');
@@ -99,3 +101,23 @@ function medirEtiqueta(e, win) {
     medirEtiqueta($('#camisas .muestrario__etiqueta'), win);
   });
 });
+
+// Índice y Materiales se juntaron con Colección (para deshacerlo: ver DESHACER.md)
+prueba('coleccion', 'colección: sin secciones repetidas', { ancho: 390 }, ({ $, $$, doc }) => {
+  igual($('section.portada').nextElementSibling.id, 'coleccion', 'después de la portada');
+  igual($('#indice'), null, 'índice'); igual($('#materiales'), null, 'materiales');
+  igual($$('[data-linea]').length, 2, 'cada línea se ofrece una sola vez');
+  afirmar($('#basicas').textContent.includes('Fibra larga y suave al tacto, pensada para el uso diario.'), 'algodón pima');
+  afirmar($('#camisas').textContent.includes('Fresco para el calor de Santa Cruz y con caída natural.'), 'lino');
+  $$('a[href^="#"]').forEach(a => afirmar(a.getAttribute('href') === '#' || doc.querySelector(a.getAttribute('href')), 'enlace roto: ' + a.getAttribute('href')));
+});
+
+for (const ancho of [390, 1440]) for (const id of ['#basicas', '#camisas']) {
+  prueba('coleccion', 'anclas: ' + id + ' visible bajo la barra a ' + ancho, { ancho }, async ({ doc, caja, esperar }) => {
+    doc.documentElement.style.scrollBehavior = 'auto';
+    doc.querySelector(id).scrollIntoView();
+    await esperar(100);
+    const barra = caja('#barra').height, top = caja(id).top;
+    afirmar(top >= barra && top <= barra + 18, id + ' queda en ' + top + ', barra ' + barra);
+  });
+}

@@ -186,24 +186,6 @@ const cajon = $('#menu-movil'), btnMenu = $('.barra__menu');
 addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48 || !cajon.hidden); }, { passive: true });
 barra.classList.toggle('solida', scrollY > 48);
 
-// ---------- Índice: foto anclada a la palabra (escritorio) ----------
-const indice = $('#indice'), indiceFoto = $('.indice__foto'), indiceA = $$('a', indice);
-const conHover = matchMedia('(hover: hover) and (min-width: 1024px)');
-const indiceTarjetas = [
-  '<img src="img/caminando.webp" alt="" width="200" height="250" loading="lazy" decoding="async">',
-  '<div class="muestrario"><span class="muestrario__etiqueta"><span>BOGA</span><span>LINO 100%</span><span>MUESTRA N.º 02</span></span></div>',
-  '<img src="img/trabajo.webp" alt="" width="200" height="250" loading="lazy" decoding="async">',
-  '<div class="indice__tarjeta"><span>BOGA</span><span>LINO 100%</span><span>MUESTRA N.º 02</span></div>'
-];
-const indiceMostrar = a => { const p = $('.indice__palabra', a), n = indice.getBoundingClientRect(), r = p.getBoundingClientRect(); indiceFoto.innerHTML = indiceTarjetas[indiceA.indexOf(a)]; indiceFoto.style.left = r.left - n.left + r.width / 2 + 'px'; indiceFoto.style.top = r.top - n.top - 24 + 'px'; indiceFoto.classList.add('es-visible'); };
-const indiceOcultar = () => indiceFoto.classList.remove('es-visible');
-indiceA.forEach(a => {
-  a.addEventListener('mouseenter', () => conHover.matches && indiceMostrar(a));
-  a.addEventListener('mouseleave', () => conHover.matches && indiceOcultar());
-  a.addEventListener('focusin', () => conHover.matches && indiceMostrar(a));
-});
-indice.addEventListener('focusout', e => !indice.contains(e.relatedTarget) && indiceOcultar());
-
 // Cajón ≡ (menos de 1024 px)
 function abrirCajon() {
   cajon.hidden = false;
@@ -241,7 +223,7 @@ if (!quieto.matches) {
   document.documentElement.classList.add('animar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.cabecera, .panel__img, .panel__texto > *, .material, .cita__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
+    $$('.cabecera, .panel__img, .panel__texto > *, .cita__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
       el.classList.add(el.matches('.panel__img, .siguenos__grilla li:has(img)') ? 'cortina' : 'aparece');
       const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 60}ms`);
       io.observe(el);

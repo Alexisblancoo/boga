@@ -24,7 +24,7 @@ prueba('barra', 'barra: abrir y cerrar cajón', { ancho: 390 }, async ({ $, $$, 
   igual(doc.activeElement, $('#menu-movil a'), 'foco al primer enlace');
   afirmar($('#barra').classList.contains('solida'), '#barra sin .solida');
   const textos = $$('#menu-movil a').map(a => a.textContent.replace(/[\s⟶↗→]/g, '').trim().toLowerCase());
-  const esperados = ['Colección', 'Materiales', 'La tienda', 'Síguenos', '@boga.men'].map(t => t.replace(/\s/g, '').toLowerCase());
+  const esperados = ['Colección', 'La tienda', 'Síguenos', '@boga.men'].map(t => t.replace(/\s/g, '').toLowerCase());
   igual(JSON.stringify(textos), JSON.stringify(esperados), 'textos del cajón');
   doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   await esperar(50);
@@ -35,7 +35,7 @@ prueba('barra', 'barra: abrir y cerrar cajón', { ancho: 390 }, async ({ $, $$, 
 prueba('barra', 'barra: tocar enlace cierra cajón', { ancho: 390 }, async ({ $, esperar }) => {
   $('.barra__menu').click();
   await esperar(50);
-  $('#menu-movil a[href="#materiales"]').click();
+  $('#menu-movil a[href="#coleccion"]').click();
   await esperar(50);
   igual($('#menu-movil').hidden, true, 'cajón hidden');
 });
@@ -57,7 +57,7 @@ prueba('barra', 'barra: entra en 360', { ancho: 360 }, ({ $, caja }) => {
 
 prueba('barra', 'barra: escritorio', { ancho: 1440 }, ({ $, $$, css, caja }) => {
   igual(css('.barra__menu', 'display'), 'none', 'display de ≡');
-  igual(JSON.stringify($$('.barra__nav a').map(a => a.getAttribute('href'))), JSON.stringify(['#coleccion', '#materiales', '#tienda', '#instagram']), 'hrefs');
+  igual(JSON.stringify($$('.barra__nav a').map(a => a.getAttribute('href'))), JSON.stringify(['#coleccion', '#tienda', '#instagram']), 'hrefs');
   const t = $('.bolsa-btn__texto');
   afirmar(css(t, 'display') !== 'none' && caja(t).width > 0, 'texto de bolsa no visible');
   igual(t.textContent.replace(/\s+/g, ' ').trim(), 'Selección (0)', 'texto de bolsa');

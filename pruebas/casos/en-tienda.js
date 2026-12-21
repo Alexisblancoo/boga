@@ -1,5 +1,5 @@
 prueba('en-tienda', 'en tienda: lugar y fondo', { ancho: 390 }, ({ $, css }) => {
-  igual($('#materiales').nextElementSibling.id, 'en-tienda', 'orden');
+  igual($('#coleccion').nextElementSibling.id, 'en-tienda', 'orden');
   igual(css('#en-tienda', 'background-color'), 'rgb(29, 0, 0)', 'fondo bordó');
 });
 

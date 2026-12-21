@@ -34,7 +34,6 @@
   <a class="barra__logo" href="#inicio" aria-label="BOGA, inicio"><img class="barra__logo-crema" src="img/logo-crema.png" alt="BOGA" width="116" height="36"><img class="barra__logo-negro" src="img/logo-negro.png" alt="" aria-hidden="true" width="116" height="36"></a>
   <nav class="barra__nav" aria-label="Secciones">
     <a href="#coleccion">Colección</a>
-    <a href="#materiales">Materiales</a>
     <a href="#tienda">La tienda</a>
     <a href="#instagram">Síguenos</a>
   </nav>
@@ -44,7 +43,6 @@
     <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span class="barra__linea" aria-hidden="true"></span><span class="barra__linea" aria-hidden="true"></span></button>
     <nav class="cajon" id="menu-movil" aria-label="Secciones" hidden>
       <a href="#coleccion">Colección <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
-      <a href="#materiales">Materiales <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
       <a href="#tienda">La tienda <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
       <a href="#instagram">Síguenos <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
       <a class="cajon__pie" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener">@BOGA.MEN <svg class="flecha" viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8L8 1M2.5 1H8v5.5"/></svg></a>
@@ -71,24 +69,13 @@
     <button class="portada__pausa" type="button" aria-pressed="false" aria-label="Pausar video"><svg viewBox="0 0 24 24" aria-hidden="true" data-icono-pausa><path d="M8 5v14M16 5v14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" data-icono-play hidden><path d="M8 5l11 7-11 7z"/></svg></button>
   </section>
 
-  <!-- 2. Índice -->
-  <nav class="indice" id="indice" aria-label="Índice de la colección">
-    <ol>
-      <li><a href="#basicas"><span class="indice__n">01</span><span class="indice__palabra">Básicas</span><svg class="flecha" viewBox="0 0 40 9" width="40" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5"/></svg></a><span class="indice__sep" aria-hidden="true">/</span></li>
-      <li><a href="#camisas"><span class="indice__n">02</span><span class="indice__palabra">Camisas</span><svg class="flecha" viewBox="0 0 40 9" width="40" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5"/></svg></a><span class="indice__sep" aria-hidden="true">/</span><br></li>
-      <li><a href="#algodon-pima"><span class="indice__n">01·</span><span class="indice__palabra">Algodón pima</span><svg class="flecha" viewBox="0 0 40 9" width="40" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5"/></svg></a><span class="indice__sep" aria-hidden="true">/</span></li>
-      <li><a href="#lino"><span class="indice__n">02·</span><span class="indice__palabra">Lino 100%</span><svg class="flecha" viewBox="0 0 40 9" width="40" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5"/></svg></a></li>
-    </ol>
-    <figure class="indice__foto" aria-hidden="true"></figure>
-  </nav>
-
   <!-- 3. Colección -->
   <section class="coleccion" id="coleccion" aria-labelledby="coleccion-titulo">
     <div class="coleccion__interior">
       <header class="cabecera">
         <h2 id="coleccion-titulo" class="titulo-seccion">La colección</h2>
       </header>
-      <p class="seccion__bajada">Elige y arma tu selección. Te confirmamos talla, color y precio por mensaje.</p>
+      <p class="seccion__bajada">La calidad se ve en los pequeños detalles. Arma tu selección y te confirmamos talla, color y precio por mensaje.</p>
       <!-- catalogo:inicio (lo escribe herramientas/armar.cjs; no editar a mano) -->
       <article class="panel" id="basicas">
         <div class="panel__img" aria-hidden="true">
@@ -97,6 +84,7 @@
         <div class="panel__texto">
           <p class="etiqueta">01 · Básicas</p>
           <h3 class="nombre">Básicas de algodón pima</h3>
+          <p class="panel__desc">Fibra larga y suave al tacto, pensada para el uso diario.</p>
           <dl class="ficha">
             <div><dt>Tallas</dt><dd>S · M · L · XL o asesoría</dd></div>
             <div><dt>Color</dt><dd>Te lo confirmamos por mensaje</dd></div>
@@ -116,6 +104,7 @@
         <div class="panel__texto">
           <p class="etiqueta">02 · Camisas</p>
           <h3 class="nombre">Camisas 100% lino</h3>
+          <p class="panel__desc">Fresco para el calor de Santa Cruz y con caída natural.</p>
           <dl class="ficha">
             <div><dt>Tallas</dt><dd>S · M · L · XL o asesoría</dd></div>
             <div><dt>Color</dt><dd>Te lo confirmamos por mensaje</dd></div>
@@ -125,30 +114,6 @@
         </div>
       </article>
       <!-- catalogo:fin -->
-    </div>
-  </section>
-
-  <!-- 4. Materiales -->
-  <section class="materiales" id="materiales" aria-labelledby="materiales-titulo">
-    <div class="materiales__interior">
-      <header class="cabecera">
-        <h2 class="titulo-seccion" id="materiales-titulo">Materiales</h2>
-      </header>
-      <p class="nombre materiales__frase">La calidad se ve en los pequeños detalles.</p>
-      <div class="materiales__columnas">
-        <article class="material" id="algodon-pima">
-          <p class="etiqueta">01 · Para las básicas</p>
-          <h3 class="nombre-material">Algodón pima</h3>
-          <p>Fibra larga y suave al tacto, pensada para el uso diario.</p>
-          <button class="enlace-flecha" type="button" data-linea="Básicas de algodón pima">Armar selección<svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 0.5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
-        </article>
-        <article class="material" id="lino">
-          <p class="etiqueta">02 · Para las camisas</p>
-          <h3 class="nombre-material">Lino 100%</h3>
-          <p>Fresco para el calor de Santa Cruz y con caída natural.</p>
-          <button class="enlace-flecha" type="button" data-linea="Camisas 100% lino">Armar selección<svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 0.5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
-        </article>
-      </div>
     </div>
   </section>
 
