@@ -34,6 +34,7 @@ Made by **Alexis** ([@Alexisblancoo](https://github.com/Alexisblancoo)) and **Al
 - [Repository layout](#repository-layout)
 - [Run it locally](#run-it-locally)
 - [Turn on WhatsApp](#turn-on-whatsapp)
+- [Tests](#tests)
 - [Status and what's missing](#status-and-whats-missing)
 
 ---
@@ -160,7 +161,8 @@ flowchart LR
 | **2026-12-18** | Codex + Gemini debate: more direct copy, inflated phrases and photos that didn't show what they claimed were removed. New **fit profile** and visit pass. |
 | **2026-12-19** | The store now speaks like a store ("Let you know I'm coming", "Drop by the store"). Lighter phone layout: swipeable collection, slimmer buttons. |
 | **2026-12-19** | Hand photo animation (reveal + parallax), floating "See my selection (n)" button, phone polish and visual validation. |
-| **2026-12-21** | Fix for the hand photo parallax while scrolling. |
+| **2026-12-21** | **Editorial redesign (Alan):** token and type system, column hero with the video, editorial index, split-panel collection with a spec sheet and linen swatch, transparent bar that turns cream on scroll, and 107 automated tests. |
+| **2026-12-21** | Fix for the hand photo parallax while scrolling; honest manual copy and the fit block closed by default. |
 
 ---
 
@@ -173,7 +175,9 @@ boga/
 ├── app.js            selection, fit, message and animations
 ├── img/              .webp photos, logo, store video, share image
 ├── video/            1080×1920 vertical reel, frame sheet and report
-└── capturas/         phone and desktop screenshots
+├── capturas/         phone and desktop screenshots
+├── pruebas/          107 in-browser tests (arnes.js + casos/)
+└── docs/             editorial redesign plan
 ```
 
 ---
@@ -202,6 +206,20 @@ const TIENDA = { whatsapp: '7XXXXXXX', instagram: 'boga.men' };
 
 ---
 
+## Tests
+
+Tests live in `pruebas/` (not linked from `index.html`) and run in headless Chrome:
+
+```bash
+python -m http.server 8765
+bash pruebas/correr.sh        # full suite
+bash pruebas/correr.sh flujo  # a single group
+```
+
+You can also open `http://localhost:8765/pruebas/` in a browser to see each group's result.
+
+---
+
 ## Status and what's missing
 
 **Live:** https://alexisblancoo.github.io/boga/
@@ -214,4 +232,4 @@ To go from demo to the official site, BOGA still needs to confirm:
 - [ ] Photos of the linen shirts and a close-up of the fabric
 - [ ] Approval to use their photos
 
-Palette, taken from the logo: black `#0F0D0B` · burgundy `#2A0A0B` · cream `#EFE8DC` · paper `#CEC3AF` · khaki `#A59178`.
+Palette: cream `#EFE8DC` · black `#0F0D0B` · ink `#3A332C` · paper `#CEC3AF` · line `#B5AA98` · khaki text `#6B5843` · khaki `#A59178` · muted `#7A6A58` · burgundy background `#1D0000` · burgundy accent `#7A2226` · burgundy notice/print `#2A0A0B`.

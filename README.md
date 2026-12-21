@@ -34,6 +34,7 @@ Hecho por **Alexis** ([@Alexisblancoo](https://github.com/Alexisblancoo)) y **Al
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Verlo en tu computadora](#verlo-en-tu-computadora)
 - [Activar WhatsApp](#activar-whatsapp)
+- [Pruebas](#pruebas)
 - [Estado y lo que falta](#estado-y-lo-que-falta)
 
 ---
@@ -160,7 +161,8 @@ flowchart LR
 | **18/12/2026** | Debate Codex + Gemini: textos más directos, se quitaron frases infladas y fotos que no mostraban lo que decían. Nuevo **perfil de calce** y pase de visita. |
 | **19/12/2026** | Fuera la palabra "cita": ahora la tienda habla como tienda ("Avisar que voy", "Pásate por la tienda"). Celular más liviano: colección deslizable, botones finos. |
 | **19/12/2026** | Animación de la mano (entrada + paralaje), botón flotante "Ver mi selección (n)", pulido del celular y validación visual. |
-| **21/12/2026** | Arreglo del paralaje de la mano al bajar la página. |
+| **21/12/2026** | **Rediseño editorial (Alan):** sistema de tokens y tipografía, portada en columna con el video, índice editorial, colección en paneles partidos con ficha y muestrario de lino, barra transparente que se vuelve crema al bajar, y 107 pruebas automáticas. |
+| **21/12/2026** | Arreglo del paralaje de la mano al bajar la página; copiar a mano honesto y "Tu calce" cerrado por defecto. |
 
 ---
 
@@ -173,7 +175,9 @@ boga/
 ├── app.js            selección, calce, mensaje y animaciones
 ├── img/              fotos .webp, logo, video del local, imagen para compartir
 ├── video/            reel vertical 1080×1920, hoja de cuadros e informe
-└── capturas/         vistas en celular y escritorio
+├── capturas/         vistas en celular y escritorio
+├── pruebas/          107 pruebas en el navegador (arnes.js + casos/)
+└── docs/             plan del rediseño editorial
 ```
 
 ---
@@ -202,6 +206,20 @@ const TIENDA = { whatsapp: '7XXXXXXX', instagram: 'boga.men' };
 
 ---
 
+## Pruebas
+
+Las pruebas viven en `pruebas/` (no se enlazan desde `index.html`) y corren en Chrome sin ventana:
+
+```bash
+python -m http.server 8765
+bash pruebas/correr.sh        # suite completa
+bash pruebas/correr.sh flujo  # un solo grupo
+```
+
+También puedes abrir `http://localhost:8765/pruebas/` en el navegador y ver el resultado de cada grupo.
+
+---
+
 ## Estado y lo que falta
 
 **En línea:** https://alexisblancoo.github.io/boga/
@@ -214,4 +232,4 @@ Para pasar de demo a la web oficial, falta que BOGA nos confirme:
 - [ ] Fotos de las camisas de lino y un primer plano de la tela
 - [ ] Visto bueno para usar sus fotos
 
-Paleta, sacada del logo: negro `#0F0D0B` · bordó `#2A0A0B` · crema `#EFE8DC` · papel `#CEC3AF` · khaki `#A59178`.
+Paleta: crema `#EFE8DC` · negro `#0F0D0B` · tinta `#3A332C` · papel `#CEC3AF` · línea `#B5AA98` · khaki texto `#6B5843` · khaki `#A59178` · atenuado `#7A6A58` · bordó fondo `#1D0000` · bordó acento `#7A2226` · bordó aviso/impresos `#2A0A0B`.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Captura</title>
+<!-- Uso: pruebas/captura.html?ancho=390&alto=844&ancla=coleccion
+     Carga index.html en un iframe del ancho exacto y salta a la sección sin animación.
+     Lo usa el script de capturas del orquestador (Chrome sin ventana impone ~500 px de ancho mínimo). -->
+<style>html,body{margin:0;background:#fff}iframe{display:block;border:0}</style>
+<iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const f = document.getElementById('f');
+f.width = q.get('ancho') || 390; f.height = q.get('alto') || 844;
+f.onload = () => {
+  const d = f.contentDocument, w = f.contentWindow;
+  d.documentElement.style.scrollBehavior = 'auto';
+  // Sin transiciones: la captura no espera los 280 ms de la barra al cambiar de estado.
+  const s = d.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important}';
+  d.head.appendChild(s);
+  // Las entradas al hacer scroll no se disparan en Chrome sin ventana: se muestran ya vistas.
+  d.querySelectorAll('.aparece, .cortina, .entrada').forEach(el => el.classList.add('visto'));
+  // Las imágenes diferidas no alcanzan a cargar antes de la captura.
+  d.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  const a = q.get('ancla');
+  const el = a && a !== 'inicio' ? d.getElementById(a) : null;
+  if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  else w.scrollTo(0, 0);
+  w.dispatchEvent(new Event('scroll'));
+  // ?clic=selector: abre un diálogo o panel antes de capturar.
+  const clic = q.get('clic');
+  // Varios clics en orden, separados por " ;; ".
+  if (clic) clic.split(' ;; ').forEach((sel, i) => setTimeout(() => d.querySelector(sel)?.click(), i * 400));
+  // ?abrir=selector: deja abierto un <details> (p. ej. "Tu calce") después de los clics.
+  const abrir = q.get('abrir');
+  if (abrir) setTimeout(() => { const el = d.querySelector(abrir); if (el) el.open = true; }, 1200);
+  // ?enfocar=selector: foco y paso del cursor (p. ej. la foto del índice).
+  const foco = q.get('enfocar');
+  if (foco) { const el = d.querySelector(foco); el?.focus(); el?.dispatchEvent(new MouseEvent('mouseenter')); }
+};
+f.src = '../index.html';
+</script>
+</html>

@@ -76,7 +76,6 @@ function pintar() {
       <div class="cantidad cantidad--chica"><button type="button" data-k="${k}" data-d="-1" aria-label="Una menos de ${esc(it.linea)}">−</button><output>${it.cant}</output><button type="button" data-k="${k}" data-d="1" aria-label="Una más de ${esc(it.linea)}">+</button></div>
       <button class="item__quitar" type="button" data-quitar="${k}">Quitar</button>
     </li>`).join('');
-  flotante();
 }
 $('[data-items]').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -95,6 +94,10 @@ $$('[data-linea]').forEach(b => b.addEventListener('click', () => {
   $('[data-calce]').open = false; // Siempre cerrado: es opcional; lo guardado ya se precargó en los campos
   abrir(mLinea);
 }));
+$$('.panel:not(dialog)').forEach(p => {
+  const img = $('.panel__img', p), btn = $('[data-linea]', p);
+  if (img && btn) img.addEventListener('click', () => btn.click());
+});
 fLinea.addEventListener('click', e => {
   const d = e.target.closest('[data-mas],[data-menos]'); if (!d) return;
   fLinea.cant.value = Math.min(5, Math.max(1, +fLinea.cant.value + (d.hasAttribute('data-mas') ? 1 : -1)));
@@ -151,29 +154,54 @@ $('[data-pase-volver]').addEventListener('click', () => { mPase.close(); abrir(m
 $('[data-pase-enviar]').addEventListener('click', () => { cerrar(mPase); enviar(msgCita); });
 mPase.addEventListener('click', e => { if (e.target === mPase) cerrar(mPase); });
 
-// Botón flotante en celular: acompaña la compra pasada la portada, con o sin prendas
-const flot = $('.flotante');
-function flotante() {
-  const n = total();
-  const texto = n ? `Ver mi selección (${n})` : 'Ver colección';
-  const etiqueta = n ? `${texto}, ${n === 1 ? '1 prenda' : n + ' prendas'}` : texto;
-  if (flot.textContent !== texto) flot.textContent = texto;
-  if (flot.getAttribute('aria-label') !== etiqueta) flot.setAttribute('aria-label', etiqueta);
-  flot.hidden = !(innerWidth < 760 && scrollY > innerHeight * .8);
-}
-flot.addEventListener('click', () => {
-  if (total() > 0) { pintar(); abrir(panel); return; }
-  $('#coleccion').scrollIntoView({ block: 'start', behavior: 'instant' });
-  const titulo = $('#coleccion-titulo');
-  titulo.setAttribute('tabindex', '-1');
-  titulo.focus({ preventScroll: true });
-});
-
 // ---------- Barra ----------
 const barra = $('#barra');
-addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48); flotante(); }, { passive: true });
-addEventListener('resize', flotante, { passive: true });
+const cajon = $('#menu-movil'), btnMenu = $('.barra__menu');
+addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48 || !cajon.hidden); }, { passive: true });
 barra.classList.toggle('solida', scrollY > 48);
+
+// ---------- Índice: foto anclada a la palabra (escritorio) ----------
+const indice = $('#indice'), indiceFoto = $('.indice__foto'), indiceA = $$('a', indice);
+const conHover = matchMedia('(hover: hover) and (min-width: 1024px)');
+const indiceTarjetas = [
+  '<img src="img/caminando.webp" alt="" width="200" height="250" loading="lazy" decoding="async">',
+  '<div class="muestrario"><span class="muestrario__etiqueta"><span>BOGA</span><span>LINO 100%</span><span>MUESTRA N.º 02</span></span></div>',
+  '<img src="img/trabajo.webp" alt="" width="200" height="250" loading="lazy" decoding="async">',
+  '<div class="indice__tarjeta"><span>BOGA</span><span>LINO 100%</span><span>MUESTRA N.º 02</span></div>'
+];
+const indiceMostrar = a => { const p = $('.indice__palabra', a), n = indice.getBoundingClientRect(), r = p.getBoundingClientRect(); indiceFoto.innerHTML = indiceTarjetas[indiceA.indexOf(a)]; indiceFoto.style.left = r.left - n.left + r.width / 2 + 'px'; indiceFoto.style.top = r.top - n.top - 24 + 'px'; indiceFoto.classList.add('es-visible'); };
+const indiceOcultar = () => indiceFoto.classList.remove('es-visible');
+indiceA.forEach(a => {
+  a.addEventListener('mouseenter', () => conHover.matches && indiceMostrar(a));
+  a.addEventListener('mouseleave', () => conHover.matches && indiceOcultar());
+  a.addEventListener('focusin', () => conHover.matches && indiceMostrar(a));
+});
+indice.addEventListener('focusout', e => !indice.contains(e.relatedTarget) && indiceOcultar());
+
+// Cajón ≡ (menos de 1024 px)
+function abrirCajon() {
+  cajon.hidden = false;
+  btnMenu.setAttribute('aria-expanded', 'true');
+  btnMenu.setAttribute('aria-label', 'Cerrar menú');
+  barra.classList.add('solida');
+  cajon.querySelector('a').focus();
+}
+function cerrarCajon(devolverFoco = true) {
+  if (cajon.hidden) return;
+  cajon.hidden = true;
+  btnMenu.setAttribute('aria-expanded', 'false');
+  btnMenu.setAttribute('aria-label', 'Abrir menú');
+  barra.classList.toggle('solida', scrollY > 48);
+  if (devolverFoco) btnMenu.focus();
+}
+btnMenu.addEventListener('click', () => (cajon.hidden ? abrirCajon() : cerrarCajon()));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cajon.hidden) cerrarCajon(); });
+document.addEventListener('click', e => { if (!cajon.hidden && !barra.contains(e.target)) cerrarCajon(); });
+cajon.addEventListener('click', e => { if (e.target.closest('a')) cerrarCajon(false); });
+barra.addEventListener('click', e => { if (e.target.closest('[data-cita], [data-abrir-bolsa]')) cerrarCajon(false); });
+barra.addEventListener('focusout', e => { if (!cajon.hidden && e.relatedTarget && !barra.contains(e.relatedTarget)) cerrarCajon(false); });
+const escritorio = matchMedia('(min-width: 1024px)');
+escritorio.addEventListener('change', e => { if (e.matches) cerrarCajon(false); });
 
 // ---------- Video de portada ----------
 const video = $('.portada__video'), pausa = $('.portada__pausa');
@@ -187,9 +215,9 @@ if (!quieto.matches) {
   document.documentElement.classList.add('animar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.manifiesto > *, .seccion__cabeza > *, .material, .lineas li, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .contacto > *').forEach((el, i, todos) => {
-      el.classList.add(el.matches('img, .material, .lineas li') ? 'cortina' : 'aparece');
-      const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 90}ms`);
+    $$('.cabecera, .panel__img, .panel__texto > *, .material, .cita__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
+      el.classList.add(el.matches('.panel__img, .siguenos__grilla li:has(img)') ? 'cortina' : 'aparece');
+      const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 60}ms`);
       io.observe(el);
     });
   }
