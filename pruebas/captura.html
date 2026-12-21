@@ -12,6 +12,9 @@ f.width = q.get('ancho') || 390; f.height = q.get('alto') || 844;
 f.onload = () => {
   const d = f.contentDocument, w = f.contentWindow;
   d.documentElement.style.scrollBehavior = 'auto';
+  // Sin transiciones: la captura no espera los 280 ms de la barra al cambiar de estado.
+  const s = d.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important}';
+  d.head.appendChild(s);
   const a = q.get('ancla');
   const el = a && a !== 'inicio' ? d.getElementById(a) : null;
   if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
