@@ -1,6 +1,6 @@
 const GUARDADA = { 'boga-seleccion': '[{"linea":"Camisas 100% lino","talla":"M","cant":2}]' };
 
-prueba('flujo', 'flujo: elegir línea abre su modal', { grupo: 'flujo', ancho: 390 }, async ({ $, esperar }) => {
+prueba('flujo', 'flujo: elegir línea abre su modal', { ancho: 390 }, async ({ $, esperar }) => {
   const btn = $('[data-linea]');
   btn.click();
   await esperar(100);

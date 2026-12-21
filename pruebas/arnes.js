@@ -44,9 +44,10 @@
         const out = [];
         const recorrer = lista => {
           for (const r of lista) {
-            if (r.cssRules && r.cssRules.length && !r.selectorText) recorrer(r.cssRules);
-            else if (r.cssText.includes(texto)) out.push(r.cssText);
-            if (r.selectorText && r.cssRules && r.cssRules.length) recorrer(r.cssRules);
+            // Regla de grupo (@media, @supports, @keyframes) o normal: se guarda entera si contiene el texto.
+            if (r.cssText.includes(texto)) out.push(r.cssText);
+            // Y se entra en sus hijas, por si solo coinciden ellas.
+            if (r.cssRules && r.cssRules.length) recorrer(r.cssRules);
           }
         };
         for (const h of Array.from(doc.styleSheets)) {
@@ -63,31 +64,52 @@
     };
   }
 
+  const LIMITE_MS = 10000;
+
   async function ejecutar(t) {
     const o = t.opciones;
     const ancho = o.ancho || 390;
     const alto = o.alto || (ancho < 1024 ? 844 : 900);
+    localStorage.removeItem('boga-seleccion');
+    localStorage.removeItem('boga-calce');
     if (o.almacen) {
       for (const k of Object.keys(o.almacen)) localStorage.setItem(k, o.almacen[k]);
-    } else {
-      localStorage.removeItem('boga-seleccion');
-      localStorage.removeItem('boga-calce');
     }
     const iframe = document.createElement('iframe');
     iframe.style.width = ancho + 'px';
     iframe.style.height = alto + 'px';
     document.getElementById('escenario').appendChild(iframe);
-    try {
-      await new Promise((ok, mal) => {
+    let temporizador;
+    const limite = new Promise((_, mal) => {
+      temporizador = setTimeout(() => mal(new Error('tiempo agotado (' + LIMITE_MS + ' ms)')), LIMITE_MS);
+    });
+    const trabajo = (async () => {
+      let respaldo;
+      await new Promise(ok => {
         iframe.addEventListener('load', ok, { once: true });
-        setTimeout(ok, 5000); // respaldo: recursos externos (fuentes) pueden retrasar 'load'
-        iframe.addEventListener('error', () => mal(new Error('no cargó el iframe')), { once: true });
+        respaldo = setTimeout(ok, 5000); // respaldo: recursos externos (fuentes) pueden retrasar 'load'
         iframe.src = '../index.html' + (o.hash || '');
       });
+      clearTimeout(respaldo);
+      // Limitación: los errores de JS de la carga inicial (antes de 'load') no se pueden
+      // capturar de forma fiable desde fuera. Se capturan los que ocurren desde 'load' en adelante
+      // (espera de 400 ms y la propia fn).
+      const errores = [];
+      const win = iframe.contentWindow;
+      win.addEventListener('error', e => errores.push(e.message || String(e.error)));
+      win.addEventListener('unhandledrejection', e => errores.push('promesa rechazada: ' + (e.reason && e.reason.message || e.reason)));
       await esperar(400);
       await t.fn(crearCtx(iframe));
+      if (errores.length) throw new Error('errores de JS en la página: ' + errores.join(' | '));
+    })();
+    try {
+      await Promise.race([trabajo, limite]);
     } finally {
+      clearTimeout(temporizador);
+      trabajo.catch(() => {});
       iframe.remove();
+      localStorage.removeItem('boga-seleccion');
+      localStorage.removeItem('boga-calce');
     }
   }
 
@@ -109,7 +131,7 @@
       }
       ol.appendChild(li);
     }
-    document.body.dataset.resumen = fallas ? 'FALLA ' + fallas + '/' + lista.length : 'OK ' + lista.length + '/' + lista.length;
+    document.body.dataset.resumen = lista.length === 0 ? 'FALLA 0/0 (SIN PRUEBAS)' : fallas ? 'FALLA ' + fallas + '/' + lista.length : 'OK ' + lista.length + '/' + lista.length;
   }
 
   window.addEventListener('load', () => { correr(); });

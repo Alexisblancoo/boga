@@ -10,5 +10,5 @@ fi
 SALIDA="$("/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --virtual-time-budget=120000 --dump-dom "http://localhost:$PUERTO/pruebas/?solo=$1" 2>/dev/null)"
 RESUMEN="$(printf '%s' "$SALIDA" | grep -o 'data-resumen="[^"]*"' | head -1 | sed 's/^data-resumen="//; s/"$//')"
 echo "${RESUMEN:-SIN RESUMEN}"
-printf '%s' "$SALIDA" | grep -o '<li class="falla">[^<]*' | sed 's/^<li class="falla">//'
+printf '%s' "$SALIDA" | grep -o '<li class="falla">[^<]*' | sed 's/^<li class="falla">//; s/&amp;/\&/g; s/&lt;/</g; s/&gt;/>/g; s/&quot;/"/g'
 case "$RESUMEN" in OK*) exit 0 ;; *) exit 1 ;; esac
