@@ -89,6 +89,10 @@ $$('[data-linea]').forEach(b => b.addEventListener('click', () => {
   $('[data-calce]').open = !calceTxt();
   abrir(mLinea);
 }));
+$$('.panel:not(dialog)').forEach(p => {
+  const img = $('.panel__img', p), btn = $('[data-linea]', p);
+  if (img && btn) img.addEventListener('click', () => btn.click());
+});
 fLinea.addEventListener('click', e => {
   const d = e.target.closest('[data-mas],[data-menos]'); if (!d) return;
   fLinea.cant.value = Math.min(5, Math.max(1, +fLinea.cant.value + (d.hasAttribute('data-mas') ? 1 : -1)));
@@ -206,8 +210,8 @@ if (!quieto.matches) {
   document.documentElement.classList.add('animar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.manifiesto > *, .seccion__cabeza > *, .material, .lineas li, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .contacto > *').forEach((el, i, todos) => {
-      el.classList.add(el.matches('img, .material, .lineas li') ? 'cortina' : 'aparece');
+    $$('.manifiesto > *, .seccion__cabeza > *, .material, .panel__img, .panel__texto > *, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .contacto > *').forEach((el, i, todos) => {
+      el.classList.add(el.matches('img, .material, .panel__img') ? 'cortina' : 'aparece');
       const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 90}ms`);
       io.observe(el);
     });

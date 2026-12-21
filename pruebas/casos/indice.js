@@ -69,3 +69,13 @@ prueba('indice', 'índice: foto con foco', { ancho: 1440 }, async ({ $, css, esp
   await esperar(100);
   afirmar(!visible(), 'la foto debe ocultarse al desenfocar');
 });
+
+prueba('indice', 'índice: etiqueta del muestrario 120×64', { ancho: 1440 }, async ({ $$, $, win, esperar }) => {
+  const a = $$('#indice a')[1];
+  a.dispatchEvent(new win.MouseEvent('mouseenter'));
+  a.dispatchEvent(new win.FocusEvent('focusin'));
+  await esperar(100);
+  const e = $('.indice__foto .muestrario__etiqueta');
+  afirmar(e, 'la tarjeta de muestrario no se inyectó (hover: ' + win.matchMedia('(hover: hover) and (min-width: 1024px)').matches + ')');
+  medirEtiqueta(e, win);
+});
