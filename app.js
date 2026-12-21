@@ -198,9 +198,12 @@ if (marco && !quieto.matches) {
   else marco.classList.add('visto');
   let pend = false;
   const mover = () => { pend = false; if (document.documentElement.classList.contains('calma')) return;
-    const r = marco.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const d = (r.top + r.height / 2 - innerHeight / 2) * -0.09; mano.style.setProperty('--py', Math.max(-36, Math.min(36, d)).toFixed(1) + 'px'); };
-  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mover); } }, { passive: true }); mover();
+    const r = marco.getBoundingClientRect(), mitad = innerHeight / 2;
+    // p va de -1 (marco abajo) a 1 (marco arriba); el paralaje es continuo y suave
+    const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - mitad) / (mitad + r.height / 2)));
+    mano.style.setProperty('--py', (-p * r.height * 0.09).toFixed(1) + 'px'); };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mover); } }, { passive: true });
+  addEventListener('resize', mover, { passive: true }); mover();
 }
 
 $('#anio').textContent = new Date().getFullYear();
