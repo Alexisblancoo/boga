@@ -154,20 +154,14 @@ p { margin: 0; text-wrap: pretty; }
 
 
 /* Secciones */
-section { scroll-margin-top: 70px; }
+section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
+#basicas, #camisas, #algodon-pima, #lino { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 .manifiesto { padding: clamp(90px, 16vw, 190px) var(--borde); max-width: 1100px; margin: 0 auto; text-align: center; }
 .manifiesto h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
 .manifiesto p:last-child { max-width: 46ch; margin: 2rem auto 0; color: var(--tinta); }
 .seccion__cabeza { padding: 0 var(--borde); margin-bottom: clamp(36px, 6vw, 64px); max-width: 900px; }
 .seccion__bajada { margin-top: 1.2rem; color: var(--tinta); max-width: 44ch; }
 
-.materiales { padding-bottom: clamp(80px, 12vw, 150px); }
-.materiales__grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); padding: 0 var(--borde); }
-.material img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; background: var(--papel); }
-.material__num { display: block; margin: 1.4rem 0 .6rem; font: 500 .72rem/1 var(--sans); letter-spacing: .2em; color: var(--khaki-texto); }
-.material h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin-bottom: .6rem; }
-.material p { color: var(--tinta); max-width: 34ch; }
-@media (max-width: 760px) { .materiales__grilla { grid-template-columns: 1fr; gap: 48px; } }
 
 .cita { display: grid; grid-template-columns: 1fr 1fr; background: #1D0000; color: var(--crema); }
 .cita__foto { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
@@ -348,7 +342,6 @@ section { scroll-margin-top: 70px; }
 .coleccion__interior { width: min(var(--contenedor), calc(100% - 2 * var(--borde))); margin-inline: auto; }
 .coleccion .seccion__bajada { margin: 0 0 var(--linea-cont); color: var(--tinta); font-size: var(--t-cuerpo); line-height: 1.6; max-width: 38ch; }
 .coleccion .panel:first-of-type { border-top: var(--filete); }
-#basicas, #camisas { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 /* Celular: etiqueta, imagen, nombre, ficha y enlace en una sola columna; los espacios son márgenes, sin gap */
 .coleccion .panel { gap: 0; }
 .coleccion .panel__texto { display: contents; }
@@ -365,6 +358,26 @@ section { scroll-margin-top: 70px; }
   .coleccion .panel__texto > * { order: 0; }
   .coleccion .panel__texto > .etiqueta { margin-bottom: auto; }
   .coleccion .panel__texto > .enlace-flecha { justify-self: auto; }
+}
+
+/* ===== Sección: Materiales (Tarea 7) ===== */
+.materiales { background: var(--crema); border-top: var(--filete); padding: var(--sec) var(--borde); }
+.materiales__interior { max-width: var(--contenedor); margin-inline: auto; }
+.materiales__frase { max-width: 24ch; margin-bottom: var(--e32); }
+.materiales__columnas { display: grid; }
+.material { display: flex; flex-direction: column; padding: var(--e24) 0 var(--e32); border-top: var(--filete); }
+.material:last-child { border-bottom: var(--filete); }
+.material .etiqueta { margin-bottom: var(--e12); }
+.material h3 { margin-bottom: var(--e12); }
+.material p:not(.etiqueta) { color: var(--tinta); max-width: 34ch; margin-bottom: var(--ante-enlace); }
+.material .enlace-flecha { align-self: flex-end; margin-top: auto; }
+@media (min-width: 1024px) {
+  .materiales__frase { margin-bottom: var(--e48); }
+  .materiales__columnas { grid-template-columns: 1fr 1fr; }
+  .material { padding: var(--e32) 0; border-bottom: var(--filete); }
+  .material .etiqueta { margin-bottom: var(--e16); }
+  .material:first-child { border-right: var(--filete); padding-right: var(--e48); }
+  .material:last-child { padding-left: var(--e48); }
 }
 
 /* Diálogos */
@@ -457,8 +470,6 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
     repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 2px, transparent 2px 7px),
     radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.35), transparent 60%); }
 .tela span { font: 400 clamp(2.6rem, 6vw, 4.4rem)/.95 var(--serif); color: var(--negro); text-align: center; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
-.materiales__grilla { grid-template-columns: repeat(2, 1fr); max-width: 980px; margin: 0 auto; }
-@media (max-width: 760px) { .materiales__grilla { grid-template-columns: 1fr; } }
 .tienda__fotos { grid-template-columns: 1fr; max-width: 520px; }
 
 /* Perfil de calce */
@@ -510,14 +521,6 @@ html.calma .cita__foto { animation-play-state: paused; }
   .seccion__cabeza { margin-bottom: 28px; }
   .seccion__bajada { font-size: .95rem; }
 
-  /* Materiales: dos columnas compactas */
-  .materiales { padding-top: 64px; padding-bottom: 72px; }
-  .materiales__grilla { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .material img, .material .tela { aspect-ratio: 3 / 4; }
-  .material__num { margin: .9rem 0 .35rem; }
-  .material h3 { font-size: 1.3rem; margin-bottom: .3rem; }
-  .material p { font-size: .92rem; line-height: 1.5; }
-  .tela span { font-size: 1.7rem; }
 
   /* En tienda: foto apaisada y texto apretado */
   .cita__foto { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 30%; }
