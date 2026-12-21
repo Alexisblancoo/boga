@@ -163,6 +163,7 @@ flowchart LR
 | **19/12/2026** | Animación de la mano (entrada + paralaje), botón flotante "Ver mi selección (n)", pulido del celular y validación visual. |
 | **21/12/2026** | **Rediseño editorial (Alan):** sistema de tokens y tipografía, portada en columna con el video, índice editorial, colección en paneles partidos con ficha y muestrario de lino, barra transparente que se vuelve crema al bajar, y 107 pruebas automáticas. |
 | **21/12/2026** | Arreglo del paralaje de la mano al bajar la página; copiar a mano honesto y "Tu calce" cerrado por defecto. |
+| **21/12/2026** | Botón "Escribir por Instagram" en la portada, **barra fija con la selección** en celular, **tres botones de intención** en el cierre, video de portada sin el logo pegado e imagen para compartir corregida. |
 
 ---
 
@@ -176,7 +177,7 @@ boga/
 ├── img/              fotos .webp, logo, video del local, imagen para compartir
 ├── video/            reel vertical 1080×1920, hoja de cuadros e informe
 ├── capturas/         vistas en celular y escritorio
-├── pruebas/          107 pruebas en el navegador (arnes.js + casos/)
+├── pruebas/          116 pruebas en el navegador (arnes.js + casos/)
 └── docs/             plan del rediseño editorial
 ```
 

@@ -163,6 +163,7 @@ flowchart LR
 | **2026-12-19** | Hand photo animation (reveal + parallax), floating "See my selection (n)" button, phone polish and visual validation. |
 | **2026-12-21** | **Editorial redesign (Alan):** token and type system, column hero with the video, editorial index, split-panel collection with a spec sheet and linen swatch, transparent bar that turns cream on scroll, and 107 automated tests. |
 | **2026-12-21** | Fix for the hand photo parallax while scrolling; honest manual copy and the fit block closed by default. |
+| **2026-12-21** | "Write on Instagram" button in the hero, **sticky selection bar** on phones, **three intent buttons** at the close, hero video without the burned-in logo and a fixed share image. |
 
 ---
 
@@ -176,7 +177,7 @@ boga/
 ├── img/              .webp photos, logo, store video, share image
 ├── video/            1080×1920 vertical reel, frame sheet and report
 ├── capturas/         phone and desktop screenshots
-├── pruebas/          107 in-browser tests (arnes.js + casos/)
+├── pruebas/          116 in-browser tests (arnes.js + casos/)
 └── docs/             editorial redesign plan
 ```
 
