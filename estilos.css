@@ -156,10 +156,6 @@ p { margin: 0; text-wrap: pretty; }
 /* Secciones */
 section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 #basicas, #camisas, #algodon-pima, #lino { scroll-margin-top: calc(var(--barra-alto) + 16px); }
-.manifiesto { padding: clamp(90px, 16vw, 190px) var(--borde); max-width: 1100px; margin: 0 auto; text-align: center; }
-.manifiesto h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
-.manifiesto p:last-child { max-width: 46ch; margin: 2rem auto 0; color: var(--tinta); }
-.seccion__cabeza { padding: 0 var(--borde); margin-bottom: clamp(36px, 6vw, 64px); max-width: 900px; }
 .seccion__bajada { margin-top: 1.2rem; color: var(--tinta); max-width: 44ch; }
 
 
@@ -542,14 +538,6 @@ dialog .sobre { color: var(--khaki); }
 button, a, label { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Debate "¿qué la hace única?" ---------- */
-/* Lino: textura tejida en CSS (honesta: no mostramos una prenda que no es) */
-.tela { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; width: 100%; background-color: #D9CFBD;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(107,88,67,.10) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(107,88,67,.08) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 2px, transparent 2px 7px),
-    radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.35), transparent 60%); }
-.tela span { font: 400 clamp(2.6rem, 6vw, 4.4rem)/.95 var(--serif); color: var(--negro); text-align: center; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
 
 /* Perfil de calce */
 .calce { border: 1px solid rgba(239,232,220,.18); padding: 14px 16px; }
@@ -597,7 +585,6 @@ html.calma .cita__foto { animation-play-state: paused; }
 
 
   h2 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
-  .seccion__cabeza { margin-bottom: 28px; }
   .seccion__bajada { font-size: .95rem; }
 
 
