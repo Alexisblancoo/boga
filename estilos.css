@@ -598,3 +598,6 @@ html.calma .cita__foto { animation-play-state: paused; }
   .cita__marco .cita__foto { object-position: 50% 18%; }
 }
 @media (prefers-reduced-motion: reduce) { .cita__marco .cita__foto { translate: none; animation: none; } .cita__marco.entrada { clip-path: none; transform: none; } }
+
+/* Portada: botón para escribir (área táctil de 44 px) */
+#inicio .portada__acciones [data-wa] { min-height: 44px; display: inline-flex; align-items: center; }

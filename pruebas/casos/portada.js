@@ -53,5 +53,5 @@ prueba('portada', 'portada: botón para escribir en escritorio', { ancho: 1440 }
   const b = $('#inicio .portada__acciones [data-wa][data-canal]');
   afirmar(b, 'falta el botón de escribir');
   const ver = caja('#inicio .portada__acciones .boton');
-  afirmar(caja(b).bottom <= ver.bottom + 60, 'el botón debe quedar en la misma zona que "Ver la colección"');
+  afirmar(caja(b).bottom <= ver.bottom + 80 && caja(b).left <= ver.left + 2, 'el botón debe quedar junto a "Ver la colección" (misma fila o justo debajo, alineado)');
 });
