@@ -15,6 +15,8 @@ f.onload = () => {
   // Sin transiciones: la captura no espera los 280 ms de la barra al cambiar de estado.
   const s = d.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important}';
   d.head.appendChild(s);
+  // Las entradas al hacer scroll no se disparan en Chrome sin ventana: se muestran ya vistas.
+  d.querySelectorAll('.aparece, .cortina, .entrada').forEach(el => el.classList.add('visto'));
   const a = q.get('ancla');
   const el = a && a !== 'inicio' ? d.getElementById(a) : null;
   if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
