@@ -210,9 +210,9 @@ if (!quieto.matches) {
   document.documentElement.classList.add('animar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.manifiesto > *, .seccion__cabeza > *, .material, .panel__img, .panel__texto > *, .cita__texto > *, .tienda__fotos img, .tienda__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
-      el.classList.add(el.matches('img, .panel__img, .siguenos__grilla li:has(img)') ? 'cortina' : 'aparece');
-      const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 90}ms`);
+    $$('.cabecera, .panel__img, .panel__texto > *, .material, .cita__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
+      el.classList.add(el.matches('.panel__img, .siguenos__grilla li:has(img)') ? 'cortina' : 'aparece');
+      const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 60}ms`);
       io.observe(el);
     });
   }

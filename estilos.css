@@ -167,14 +167,6 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 @media (max-width: 767px) { .cita__foto { aspect-ratio: 4 / 5; min-height: 0; } }
 
 
-/* Aparición suave al hacer scroll */
-.aparece { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.aparece.visto { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .aparece { opacity: 1; transform: none; transition: none; }
-}
-
 /* ===== Fase 1: arreglos de lo "sobresalido" (debate Codex + Gemini) ===== */
 .cita__foto { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); max-height: 760px; }
 @media (max-width: 767px) {
@@ -348,7 +340,7 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
   .materiales__columnas { grid-template-columns: 1fr 1fr; }
   .material { padding: var(--e32) 0; border-bottom: var(--filete); }
   .material .etiqueta { margin-bottom: var(--e16); }
-  .material:first-child { border-right: var(--filete); padding-right: var(--e48); }
+  .material:first-child { position: relative; padding-right: var(--e48); }
   .material:last-child { padding-left: var(--e48); }
 }
 
@@ -436,6 +428,26 @@ section[id] { scroll-margin-top: calc(var(--barra-alto) + 16px); }
 }
 
 
+/* ===== Sección: Movimiento (Tarea 13) ===== */
+.aparece { opacity: 0; transform: translateY(10px); transition: opacity var(--d-aparece) var(--ease-salida) var(--retraso, 0ms), transform var(--d-aparece) var(--ease-salida) var(--retraso, 0ms); }
+.cortina { clip-path: inset(6% 0 0 0); opacity: 0; transition: clip-path var(--d-cortina) var(--ease-salida) var(--retraso, 0ms), opacity var(--d-cortina) var(--ease-salida) var(--retraso, 0ms); }
+.aparece.visto { opacity: 1; transform: none; }
+.cortina.visto { clip-path: inset(0); opacity: 1; }
+/* Líneas que se dibujan: el estado inicial solo existe si el script marcó el elemento */
+.cabecera.aparece::after { transform: scaleX(0); transform-origin: left center; transition: transform var(--d-linea) var(--ease-linea) var(--retraso, 0ms); }
+.cabecera.aparece.visto::after { transform: scaleX(1); }
+@media (min-width: 1024px) {
+  .material:first-child::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: var(--linea); }
+  .material.aparece:first-child::after { transform: scaleY(0); transform-origin: center top; transition: transform var(--d-linea) var(--ease-linea) calc(var(--retraso, 0ms) + 120ms); }
+  .material.aparece.visto:first-child::after { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparece, .cortina { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .cabecera::after, .cabecera.aparece::after, .cabecera.aparece.visto::after, .material:first-child::after, .material.aparece:first-child::after { transform: none; transition: none; }
+  .indice__foto, .indice__foto.es-visible { transition: none; }
+}
+
 /* Diálogos */
 dialog { padding: 0; border: 0; color: var(--crema); background: var(--negro); max-width: none; max-height: none; }
 dialog::backdrop { background: rgba(15,13,11,.65); }
@@ -491,10 +503,6 @@ dialog.panel { margin: 0 0 0 auto; height: 100dvh; width: min(420px, 100vw); bor
 .animar .portada__video { animation: asentar 1.05s cubic-bezier(.16,1,.3,1) both; }
 @keyframes subir { from { opacity: 0; transform: translateY(16px); } }
 @keyframes asentar { from { opacity: 0; transform: scale(1.03); } }
-.aparece { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.22,1,.36,1) var(--retraso, 0ms), transform .7s cubic-bezier(.22,1,.36,1) var(--retraso, 0ms); }
-.cortina { clip-path: inset(8% 0 0 0); opacity: 0; transition: clip-path .8s cubic-bezier(.22,1,.36,1) var(--retraso, 0ms), opacity .8s cubic-bezier(.22,1,.36,1) var(--retraso, 0ms); }
-.aparece.visto { opacity: 1; transform: none; }
-.cortina.visto { clip-path: inset(0); opacity: 1; }
 dialog[open] { animation: aparecer .38s cubic-bezier(.22,1,.36,1); }
 dialog.panel[open] { animation: deslizar .38s cubic-bezier(.22,1,.36,1); }
 dialog.saliendo { animation: desaparecer .26s cubic-bezier(.4,0,1,1) forwards; }
@@ -505,7 +513,6 @@ dialog.panel.saliendo { animation: retirar .26s cubic-bezier(.4,0,1,1) forwards;
 @keyframes retirar { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  .aparece, .cortina { opacity: 1; transform: none; clip-path: none; }
 }
 
 /* Fondos oscuros: el khaki original se lee bien */
