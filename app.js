@@ -71,7 +71,6 @@ function pintar() {
       <div class="cantidad cantidad--chica"><button type="button" data-k="${k}" data-d="-1" aria-label="Una menos de ${esc(it.linea)}">−</button><output>${it.cant}</output><button type="button" data-k="${k}" data-d="1" aria-label="Una más de ${esc(it.linea)}">+</button></div>
       <button class="item__quitar" type="button" data-quitar="${k}">Quitar</button>
     </li>`).join('');
-  flotante();
 }
 $('[data-items]').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -146,28 +145,10 @@ $('[data-pase-volver]').addEventListener('click', () => { mPase.close(); abrir(m
 $('[data-pase-enviar]').addEventListener('click', () => { cerrar(mPase); enviar(msgCita); });
 mPase.addEventListener('click', e => { if (e.target === mPase) cerrar(mPase); });
 
-// Botón flotante en celular: acompaña la compra pasada la portada, con o sin prendas
-const flot = $('.flotante');
-function flotante() {
-  const n = total();
-  const texto = n ? `Ver mi selección (${n})` : 'Ver colección';
-  const etiqueta = n ? `${texto}, ${n === 1 ? '1 prenda' : n + ' prendas'}` : texto;
-  if (flot.textContent !== texto) flot.textContent = texto;
-  if (flot.getAttribute('aria-label') !== etiqueta) flot.setAttribute('aria-label', etiqueta);
-  flot.hidden = !(innerWidth < 760 && scrollY > innerHeight * .8);
-}
-flot.addEventListener('click', () => {
-  if (total() > 0) { pintar(); abrir(panel); return; }
-  $('#coleccion').scrollIntoView({ block: 'start', behavior: 'instant' });
-  const titulo = $('#coleccion-titulo');
-  titulo.setAttribute('tabindex', '-1');
-  titulo.focus({ preventScroll: true });
-});
-
 // ---------- Barra ----------
 const barra = $('#barra');
-addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48); flotante(); }, { passive: true });
-addEventListener('resize', flotante, { passive: true });
+const cajon = $('#menu-movil'), btnMenu = $('.barra__menu');
+addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48 || !cajon.hidden); }, { passive: true });
 barra.classList.toggle('solida', scrollY > 48);
 
 // ---------- Índice: foto anclada a la palabra (escritorio) ----------
@@ -187,6 +168,31 @@ indiceA.forEach(a => {
   a.addEventListener('focusin', () => conHover.matches && indiceMostrar(a));
 });
 indice.addEventListener('focusout', e => !indice.contains(e.relatedTarget) && indiceOcultar());
+
+// Cajón ≡ (menos de 1024 px)
+function abrirCajon() {
+  cajon.hidden = false;
+  btnMenu.setAttribute('aria-expanded', 'true');
+  btnMenu.setAttribute('aria-label', 'Cerrar menú');
+  barra.classList.add('solida');
+  cajon.querySelector('a').focus();
+}
+function cerrarCajon(devolverFoco = true) {
+  if (cajon.hidden) return;
+  cajon.hidden = true;
+  btnMenu.setAttribute('aria-expanded', 'false');
+  btnMenu.setAttribute('aria-label', 'Abrir menú');
+  barra.classList.toggle('solida', scrollY > 48);
+  if (devolverFoco) btnMenu.focus();
+}
+btnMenu.addEventListener('click', () => (cajon.hidden ? abrirCajon() : cerrarCajon()));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cajon.hidden) cerrarCajon(); });
+document.addEventListener('click', e => { if (!cajon.hidden && !barra.contains(e.target)) cerrarCajon(); });
+cajon.addEventListener('click', e => { if (e.target.closest('a')) cerrarCajon(false); });
+barra.addEventListener('click', e => { if (e.target.closest('[data-cita], [data-abrir-bolsa]')) cerrarCajon(false); });
+barra.addEventListener('focusout', e => { if (!cajon.hidden && e.relatedTarget && !barra.contains(e.relatedTarget)) cerrarCajon(false); });
+const escritorio = matchMedia('(min-width: 1024px)');
+escritorio.addEventListener('change', e => { if (e.matches) cerrarCajon(false); });
 
 // ---------- Video de portada ----------
 const video = $('.portada__video'), pausa = $('.portada__pausa');

@@ -25,15 +25,24 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="barra" id="barra">
-  <a class="barra__logo" href="#inicio" aria-label="BOGA, inicio"><img src="img/logo-crema.png" alt="BOGA" width="116" height="36"></a>
+  <a class="barra__logo" href="#inicio" aria-label="BOGA, inicio"><img class="barra__logo-crema" src="img/logo-crema.png" alt="BOGA" width="116" height="36"><img class="barra__logo-negro" src="img/logo-negro.png" alt="" aria-hidden="true" width="116" height="36"></a>
   <nav class="barra__nav" aria-label="Secciones">
     <a href="#coleccion">Colección</a>
     <a href="#materiales">Materiales</a>
     <a href="#tienda">La tienda</a>
+    <a href="#instagram">Síguenos</a>
   </nav>
   <div class="barra__acciones">
-    <button class="boton boton--fino" type="button" data-cita>Ir a la tienda</button>
-    <button class="bolsa-btn" type="button" data-abrir-bolsa aria-label="Tu selección, 0 prendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="bolsa-btn__n" data-contador hidden>0</span></button>
+    <button class="barra__accion" type="button" data-cita>Ir a la tienda</button>
+    <button class="bolsa-btn" type="button" data-abrir-bolsa aria-label="Tu selección, 0 prendas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="bolsa-btn__n" data-contador hidden>0</span><span class="bolsa-btn__texto">Selección (<span data-contador>0</span>)</span></button>
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span class="barra__linea" aria-hidden="true"></span><span class="barra__linea" aria-hidden="true"></span></button>
+    <nav class="cajon" id="menu-movil" aria-label="Secciones" hidden>
+      <a href="#coleccion">Colección <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
+      <a href="#materiales">Materiales <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
+      <a href="#tienda">La tienda <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
+      <a href="#instagram">Síguenos <svg class="flecha" viewBox="0 0 40 9" aria-hidden="true"><path d="M0 4.5h39M35 .5l4 4-4 4"/></svg></a>
+      <a class="cajon__pie" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener">@BOGA.MEN <svg class="flecha" viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8L8 1M2.5 1H8v5.5"/></svg></a>
+    </nav>
   </div>
 </header>
 
@@ -203,7 +212,6 @@
   </form>
 </dialog>
 
-<button class="flotante" type="button" aria-label="Ver colección" hidden>Ver colección</button>
 <dialog class="modal modal--pase" id="modal-pase" aria-labelledby="pase-titulo">
   <div class="modal__caja">
     <div class="pase">
