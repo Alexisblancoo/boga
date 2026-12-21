@@ -170,6 +170,24 @@ addEventListener('scroll', () => { barra.classList.toggle('solida', scrollY > 48
 addEventListener('resize', flotante, { passive: true });
 barra.classList.toggle('solida', scrollY > 48);
 
+// ---------- Índice: foto anclada a la palabra (escritorio) ----------
+const indice = $('#indice'), indiceFoto = $('.indice__foto'), indiceA = $$('a', indice);
+const conHover = matchMedia('(hover: hover) and (min-width: 1024px)');
+const indiceTarjetas = [
+  '<img src="img/caminando.webp" alt="" width="200" height="250" loading="lazy" decoding="async">',
+  '<div class="muestrario"><span class="muestrario__etiqueta"><span>BOGA</span><span>LINO 100%</span><span>MUESTRA N.º 02</span></span></div>',
+  '<img src="img/trabajo.webp" alt="" width="200" height="250" loading="lazy" decoding="async">',
+  '<div class="indice__tarjeta"><span>BOGA</span><span>LINO 100%</span><span>MUESTRA N.º 02</span></div>'
+];
+const indiceMostrar = a => { const p = $('.indice__palabra', a), n = indice.getBoundingClientRect(), r = p.getBoundingClientRect(); indiceFoto.innerHTML = indiceTarjetas[indiceA.indexOf(a)]; indiceFoto.style.left = r.left - n.left + r.width / 2 + 'px'; indiceFoto.style.top = r.top - n.top - 24 + 'px'; indiceFoto.classList.add('es-visible'); };
+const indiceOcultar = () => indiceFoto.classList.remove('es-visible');
+indiceA.forEach(a => {
+  a.addEventListener('mouseenter', () => conHover.matches && indiceMostrar(a));
+  a.addEventListener('mouseleave', () => conHover.matches && indiceOcultar());
+  a.addEventListener('focusin', () => conHover.matches && indiceMostrar(a));
+});
+indice.addEventListener('focusout', e => !indice.contains(e.relatedTarget) && indiceOcultar());
+
 // ---------- Video de portada ----------
 const video = $('.portada__video'), pausa = $('.portada__pausa');
 const fijar = parar => { document.documentElement.classList.toggle('calma', parar); parar ? video.pause() : video.play().catch(() => {}); pausa.setAttribute('aria-pressed', String(parar)); pausa.setAttribute('aria-label', parar ? 'Reproducir video' : 'Pausar video'); $('[data-icono-pausa]').toggleAttribute('hidden', parar); $('[data-icono-play]').toggleAttribute('hidden', !parar); };
