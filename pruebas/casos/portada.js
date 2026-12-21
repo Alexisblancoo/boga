@@ -34,3 +34,24 @@ prueba('portada', 'portada: escritorio', { ancho: 1440 }, ({ css, caja, $$ }) =>
   );
   afirmar(pie, 'no existe un pie visible con el texto "Algodón pima · Lino 100%"');
 });
+
+// Botón directo para escribir desde la portada (pedido de Alexis, propuesto por Codex).
+prueba('portada', 'portada: botón para escribir', { ancho: 390 }, ({ $, $$, caja, win }) => {
+  const b = $('#inicio .portada__acciones [data-wa][data-canal]');
+  afirmar(b, 'falta el botón de escribir en la portada (#inicio .portada__acciones) (con data-wa y data-canal)');
+  igual(b.textContent.trim(), 'Escribir por Instagram', 'texto del botón (sin número de WhatsApp)');
+  afirmar(b.classList.contains('enlace-flecha'), 'debe ser secundario (enlace-flecha), no competir con "Ver la colección"');
+  afirmar(caja(b).height >= 44, 'área táctil de al menos 44 px, real ' + caja(b).height);
+  afirmar(caja(b).right <= win.innerWidth, 'el botón se sale de la pantalla');
+  afirmar(!/cita/i.test(b.textContent + (b.dataset.wa || '')), 'sin la palabra "cita"');
+  let abierto = ''; win.open = u => { abierto = String(u); return null; };
+  b.click();
+  afirmar(abierto.includes('ig.me/m/boga.men'), 'al tocarlo debe abrir el chat de Instagram, abrió: ' + abierto);
+});
+
+prueba('portada', 'portada: botón para escribir en escritorio', { ancho: 1440 }, ({ $, caja }) => {
+  const b = $('#inicio .portada__acciones [data-wa][data-canal]');
+  afirmar(b, 'falta el botón de escribir');
+  const ver = caja('#inicio .portada__acciones .boton');
+  afirmar(caja(b).bottom <= ver.bottom + 60, 'el botón debe quedar en la misma zona que "Ver la colección"');
+});
