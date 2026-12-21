@@ -157,17 +157,40 @@
 
   <!-- 6. La tienda -->
   <section class="tienda" id="tienda" aria-labelledby="tienda-titulo">
-    <div class="tienda__fotos">
-      <img src="img/local.webp" alt="Interior de la tienda BOGA con percheros y bolsa con el logo" loading="lazy" width="480" height="440">
-    </div>
-    <div class="tienda__texto">
-      <p class="sobre">La tienda</p>
-      <h2 id="tienda-titulo">Te atendemos en Santa Cruz y Cochabamba.</h2>
-      <dl class="sedes">
-        <div><dt>Santa Cruz</dt><dd>Tienda física · ubicación y horarios por mensaje</dd></div>
-        <div><dt>Cochabamba</dt><dd>Atención coordinada · ubicación por mensaje</dd></div>
-      </dl>
-      <a class="boton" data-wa="Hola BOGA, ¿me pasan la ubicación de la tienda?" href="#contacto">Pedir ubicación</a>
+    <div class="tienda__interior">
+      <header class="cabecera">
+        <h2 id="tienda-titulo" class="titulo-seccion">La tienda</h2>
+      </header>
+      <div class="panel">
+        <div class="panel__img">
+          <img src="img/local.webp" alt="Bolsa de BOGA dentro de la tienda" loading="lazy" decoding="async" width="480" height="405">
+        </div>
+        <div class="panel__texto">
+          <p class="panel__frase">Te atendemos en Santa&nbsp;Cruz y Cochabamba.</p>
+          <dl class="sedes">
+            <div>
+              <dt>Santa&nbsp;Cruz</dt>
+              <dd>Tienda física · ubicación y horarios por mensaje</dd>
+              <dd class="sedes__enlace"><a class="enlace-flecha enlace-flecha--sale" href="#contacto"
+                 data-wa="Hola BOGA, ¿me pasan la ubicación de la tienda en Santa Cruz?">
+                <span aria-hidden="true">Ubicación</span>
+                <svg class="flecha" viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M1 8L8 1M2.5 1H8v5.5"/></svg>
+                <span class="sr">Ubicación de Santa Cruz (abre Instagram)</span>
+              </a></dd>
+            </div>
+            <div>
+              <dt>Cochabamba</dt>
+              <dd>Atención coordinada · ubicación por mensaje</dd>
+              <dd class="sedes__enlace"><a class="enlace-flecha enlace-flecha--sale" href="#contacto"
+                 data-wa="Hola BOGA, ¿me pasan la ubicación en Cochabamba?">
+                <span aria-hidden="true">Ubicación</span>
+                <svg class="flecha" viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="M1 8L8 1M2.5 1H8v5.5"/></svg>
+                <span class="sr">Ubicación de Cochabamba (abre Instagram)</span>
+              </a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
