@@ -26,7 +26,14 @@ f.onload = () => {
   w.dispatchEvent(new Event('scroll'));
   // ?clic=selector: abre un diálogo o panel antes de capturar.
   const clic = q.get('clic');
-  if (clic) d.querySelector(clic)?.click();
+  // Varios clics en orden, separados por " ;; ".
+  if (clic) clic.split(' ;; ').forEach((sel, i) => setTimeout(() => d.querySelector(sel)?.click(), i * 400));
+  // ?abrir=selector: deja abierto un <details> (p. ej. "Tu calce") después de los clics.
+  const abrir = q.get('abrir');
+  if (abrir) setTimeout(() => { const el = d.querySelector(abrir); if (el) el.open = true; }, 1200);
+  // ?enfocar=selector: foco y paso del cursor (p. ej. la foto del índice).
+  const foco = q.get('enfocar');
+  if (foco) { const el = d.querySelector(foco); el?.focus(); el?.dispatchEvent(new MouseEvent('mouseenter')); }
 };
 f.src = '../index.html';
 </script>
