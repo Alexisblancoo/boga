@@ -65,8 +65,12 @@ let calce = {}; try { const g = JSON.parse(localStorage.getItem(CLAVE_CALCE)); i
 const calceTxt = () => { const p = []; if (calce.altura) p.push(calce.altura + ' cm'); if (calce.peso) p.push(calce.peso + ' kg'); if (calce.ajuste) p.push('calce ' + calce.ajuste); return p.length ? 'Mi calce: ' + p.join(', ') : ''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+const barraSeleccion = $('[data-barra-seleccion]');
+
 function pintar() {
   const n = total();
+  barraSeleccion.hidden = n === 0;
+  $('[data-barra-n]').textContent = n === 1 ? '1 prenda' : n + ' prendas';
   $$('[data-contador]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
   $('[data-abrir-bolsa]').setAttribute('aria-label', `Tu selección, ${n} ${n === 1 ? 'prenda' : 'prendas'}`);
   $('[data-vacio]').hidden = n > 0; $('[data-pie]').hidden = n === 0;
@@ -118,7 +122,7 @@ fLinea.addEventListener('submit', e => {
 
 // Panel
 const panel = $('#panel-bolsa');
-$$('[data-abrir-bolsa]').forEach(b => b.addEventListener('click', () => { pintar(); abrir(panel); }));
+$$('[data-abrir-bolsa], [data-abrir-bolsa-fija]').forEach(b => b.addEventListener('click', () => { pintar(); abrir(panel); }));
 $('[data-cerrar]').addEventListener('click', () => cerrar(panel));
 $('[data-enviar]').addEventListener('click', () => {
   if (!items.length) return;
