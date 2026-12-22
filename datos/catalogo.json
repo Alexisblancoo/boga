@@ -1,10 +1,10 @@
 [
   {
-    "id": "basicas",
-    "nombre": "Básicas de algodón pima",
-    "etiqueta": "Básicas",
-    "descripcion": "Fibra larga y suave al tacto, pensada para el uso diario.",
-    "tela": "Algodón pima",
+    "id": "lino-oliva",
+    "nombre": "Camisa de lino oliva",
+    "etiqueta": "Lino",
+    "descripcion": "Fresca y de caída natural, para llevar sin esfuerzo.",
+    "tela": "Lino",
     "precio": null,
     "tallas": [
       "S",
@@ -12,19 +12,17 @@
       "L",
       "XL"
     ],
-    "colores": [],
-    "foto": "img/caminando.webp",
-    "disponible": true,
-    "extra": {
-      "Calce": "Al cuerpo, clásico u holgado"
-    }
+    "colores": [
+      "Oliva"
+    ],
+    "foto": "img/lino-oliva.webp",
+    "disponible": true
   },
   {
-    "id": "camisas",
-    "nombre": "Camisas 100% lino",
-    "etiqueta": "Camisas",
-    "descripcion": "Fresco para el calor de Santa Cruz y con caída natural.",
-    "tela": "Lino 100%",
+    "id": "lino-marron",
+    "nombre": "Camisa de lino marrón",
+    "etiqueta": "Lino",
+    "tela": "Lino",
     "precio": null,
     "tallas": [
       "S",
@@ -32,11 +30,95 @@
       "L",
       "XL"
     ],
-    "colores": [],
-    "foto": null,
-    "disponible": true,
-    "extra": {
-      "Para": "El día a día o una ocasión"
-    }
+    "colores": [
+      "Marrón"
+    ],
+    "foto": "img/lino-marron.webp",
+    "disponible": true
+  },
+  {
+    "id": "lino-arena",
+    "nombre": "Camisa de lino arena",
+    "etiqueta": "Lino",
+    "tela": "Lino",
+    "precio": null,
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "Arena"
+    ],
+    "foto": "img/lino-arena.webp",
+    "disponible": true
+  },
+  {
+    "id": "lino-azul",
+    "nombre": "Camisa de lino azul",
+    "etiqueta": "Lino",
+    "tela": "Lino",
+    "precio": null,
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "Azul marino"
+    ],
+    "foto": "img/lino-azul.webp",
+    "disponible": true
+  },
+  {
+    "id": "polo-crema",
+    "nombre": "Polo crema",
+    "etiqueta": "Polos",
+    "tela": "",
+    "precio": null,
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "Crema"
+    ],
+    "foto": "img/polo-crema.webp",
+    "disponible": true
+  },
+  {
+    "id": "polera-marron",
+    "nombre": "Polera marrón con botones",
+    "etiqueta": "Poleras",
+    "tela": "",
+    "precio": null,
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colores": [
+      "Marrón"
+    ],
+    "foto": "img/polera-marron.webp",
+    "disponible": true
+  },
+  {
+    "id": "pantalon-crema",
+    "nombre": "Pantalón de sastrería crema",
+    "etiqueta": "Pantalones",
+    "tela": "",
+    "precio": null,
+    "tallas": [],
+    "colores": [
+      "Crema"
+    ],
+    "foto": "img/pantalon-crema.webp",
+    "disponible": true
   }
 ]

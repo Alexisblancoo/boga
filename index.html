@@ -29,6 +29,7 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<svg class="sr" width="0" height="0" aria-hidden="true" focusable="false"><filter id="duotono" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent=".8"/><feFuncG type="gamma" exponent=".8"/><feFuncB type="gamma" exponent=".8"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.344 0.937"/><feFuncG type="table" tableValues="0.096 0.910"/><feFuncB type="table" tableValues="0.107 0.863"/></feComponentTransfer></filter></svg>
 
 <header class="barra" id="barra">
   <a class="barra__logo" href="#inicio" aria-label="BOGA, inicio"><img class="barra__logo-crema" src="img/logo-crema.png" alt="BOGA" width="116" height="36"><img class="barra__logo-negro" src="img/logo-negro.png" alt="" aria-hidden="true" width="116" height="36"></a>
@@ -53,7 +54,7 @@
 <main id="contenido">
   <!-- 1. Portada -->
   <section class="portada" id="inicio" aria-labelledby="portada-titulo">
-    <video class="portada__video" src="img/comienzo.mp4" poster="img/caminando.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video class="portada__video" src="img/portada.mp4" poster="img/portada.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__texto">
       <p class="sobre">Santa Cruz · Cochabamba</p>
@@ -77,42 +78,89 @@
       </header>
       <p class="seccion__bajada">La calidad se ve en los pequeños detalles. Arma tu selección y te confirmamos talla, color y precio por mensaje.</p>
       <!-- catalogo:inicio (lo escribe herramientas/armar.cjs; no editar a mano) -->
-      <article class="panel" id="basicas">
+      <article class="panel" id="lino-oliva">
         <div class="panel__img" aria-hidden="true">
-          <img src="img/caminando.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="img/lino-oliva.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
         </div>
         <div class="panel__texto">
-          <p class="etiqueta">01 · Básicas</p>
-          <h3 class="nombre">Básicas de algodón pima</h3>
-          <p class="panel__desc">Fibra larga y suave al tacto, pensada para el uso diario.</p>
+          <p class="etiqueta">01 · Lino</p>
+          <h3 class="nombre">Camisa de lino oliva</h3>
+          <p class="panel__desc">Fresca y de caída natural, para llevar sin esfuerzo.</p>
           <dl class="ficha">
             <div><dt>Tallas</dt><dd>S · M · L · XL o asesoría</dd></div>
-            <div><dt>Color</dt><dd>Te lo confirmamos por mensaje</dd></div>
-            <div><dt>Calce</dt><dd>Al cuerpo, clásico u holgado</dd></div>
+            <div><dt>Color</dt><dd>Oliva</dd></div>
           </dl>
-          <button class="enlace-flecha" type="button" data-linea="Básicas de algodón pima" data-tallas="S|M|L|XL" data-colores="">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+          <button class="enlace-flecha" type="button" data-linea="Camisa de lino oliva" data-tallas="S|M|L|XL" data-colores="Oliva">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
         </div>
       </article>
-      <article class="panel" id="camisas">
-        <div class="panel__img" aria-hidden="true">
-          <div class="tela muestrario">
-            <div class="muestrario__etiqueta">
-              <div>BOGA</div><div>Lino 100%</div><div>Muestra N.º 02</div>
-            </div>
+      <div class="prendas">
+        <article class="prenda" id="lino-marron">
+          <div class="panel__img" aria-hidden="true">
+          <img src="img/lino-marron.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
           </div>
-        </div>
-        <div class="panel__texto">
-          <p class="etiqueta">02 · Camisas</p>
-          <h3 class="nombre">Camisas 100% lino</h3>
-          <p class="panel__desc">Fresco para el calor de Santa Cruz y con caída natural.</p>
-          <dl class="ficha">
-            <div><dt>Tallas</dt><dd>S · M · L · XL o asesoría</dd></div>
-            <div><dt>Color</dt><dd>Te lo confirmamos por mensaje</dd></div>
-            <div><dt>Para</dt><dd>El día a día o una ocasión</dd></div>
-          </dl>
-          <button class="enlace-flecha" type="button" data-linea="Camisas 100% lino" data-tallas="S|M|L|XL" data-colores="">Armar selección <svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
-        </div>
-      </article>
+          <div class="prenda__texto">
+            <p class="etiqueta">02 · Lino</p>
+            <h3 class="prenda__nombre">Camisa de lino marrón</h3>
+            <p class="prenda__dato">Precio por mensaje</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: Camisa de lino marrón" data-linea="Camisa de lino marrón" data-tallas="S|M|L|XL" data-colores="Marrón">Elegir talla</button>
+          </div>
+        </article>
+        <article class="prenda" id="lino-arena">
+          <div class="panel__img" aria-hidden="true">
+          <img src="img/lino-arena.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="prenda__texto">
+            <p class="etiqueta">03 · Lino</p>
+            <h3 class="prenda__nombre">Camisa de lino arena</h3>
+            <p class="prenda__dato">Precio por mensaje</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: Camisa de lino arena" data-linea="Camisa de lino arena" data-tallas="S|M|L|XL" data-colores="Arena">Elegir talla</button>
+          </div>
+        </article>
+        <article class="prenda" id="lino-azul">
+          <div class="panel__img" aria-hidden="true">
+          <img src="img/lino-azul.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="prenda__texto">
+            <p class="etiqueta">04 · Lino</p>
+            <h3 class="prenda__nombre">Camisa de lino azul</h3>
+            <p class="prenda__dato">Precio por mensaje</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: Camisa de lino azul" data-linea="Camisa de lino azul" data-tallas="S|M|L|XL" data-colores="Azul marino">Elegir talla</button>
+          </div>
+        </article>
+        <article class="prenda" id="polo-crema">
+          <div class="panel__img" aria-hidden="true">
+          <img src="img/polo-crema.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="prenda__texto">
+            <p class="etiqueta">05 · Polos</p>
+            <h3 class="prenda__nombre">Polo crema</h3>
+            <p class="prenda__dato">Precio por mensaje</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: Polo crema" data-linea="Polo crema" data-tallas="S|M|L|XL" data-colores="Crema">Elegir talla</button>
+          </div>
+        </article>
+        <article class="prenda" id="polera-marron">
+          <div class="panel__img" aria-hidden="true">
+          <img src="img/polera-marron.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="prenda__texto">
+            <p class="etiqueta">06 · Poleras</p>
+            <h3 class="prenda__nombre">Polera marrón con botones</h3>
+            <p class="prenda__dato">Precio por mensaje</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: Polera marrón con botones" data-linea="Polera marrón con botones" data-tallas="S|M|L|XL" data-colores="Marrón">Elegir talla</button>
+          </div>
+        </article>
+        <article class="prenda" id="pantalon-crema">
+          <div class="panel__img" aria-hidden="true">
+          <img src="img/pantalon-crema.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="prenda__texto">
+            <p class="etiqueta">07 · Pantalones</p>
+            <h3 class="prenda__nombre">Pantalón de sastrería crema</h3>
+            <p class="prenda__dato">Precio por mensaje</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: Pantalón de sastrería crema" data-linea="Pantalón de sastrería crema" data-tallas="" data-colores="Crema">Elegir talla</button>
+          </div>
+        </article>
+      </div>
       <!-- catalogo:fin -->
     </div>
   </section>
@@ -172,11 +220,11 @@
       <h2 class="titulo-seccion" id="siguenos-titulo">Síguenos</h2>
       <a class="cabecera__accion enlace-flecha enlace-flecha--sale" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="@boga.men (abre Instagram)">@boga.men<svg class="flecha" viewBox="0 0 9 9" width="9" height="9" aria-hidden="true"><path d="M1 8 8 1M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
     </header>
-    <ul class="siguenos__grilla" role="list">
-      <li><a class="siguenos__celda" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><img src="img/detalle.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></a></li>
-      <li><a class="siguenos__celda" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><img src="img/mesa.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></a></li>
+    <ul class="siguenos__grilla siguenos__grilla--duotono" role="list">
+      <li><a class="siguenos__celda" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><img src="img/ig-banco.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></a></li>
+      <li><a class="siguenos__celda" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><img src="img/ig-bolso.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></a></li>
       <li><a class="siguenos__celda siguenos__celda--texto" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><p class="siguenos__frase">Lo nuevo llega primero a Instagram.</p><span class="siguenos__usuario">@boga.men</span></a></li>
-      <li><a class="siguenos__celda" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><img src="img/polo.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></a></li>
+      <li><a class="siguenos__celda" href="https://www.instagram.com/boga.men/" target="_blank" rel="noopener" aria-label="Ver @boga.men en Instagram (abre Instagram)"><img src="img/ig-polo.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"></a></li>
     </ul>
   </section>
 

@@ -9,7 +9,7 @@ prueba('flujo', 'flujo: elegir línea abre su modal', { ancho: 390 }, async ({ $
 });
 
 prueba('flujo', 'flujo: agregar suma al contador', { ancho: 390 }, async ({ $, win, esperar }) => {
-  $('[data-linea="Básicas de algodón pima"]').click();
+  $('[data-linea="Camisa de lino oliva"]').click();
   await esperar(100);
   $('#form-linea input[name="talla"][value="M"]').checked = true;
   $('#form-linea button[value="ok"]').click();

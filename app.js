@@ -1,4 +1,4 @@
-// BOGA — configuración. Cuando Mario pase su número, ponlo aquí (8 dígitos, sin 591) y todo pasa a WhatsApp.
+// BOGA — generado por la plantilla. El WhatsApp se cambia en tiendas/boga/tienda.json
 const TIENDA = { whatsapp: '', instagram: 'boga.men' };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -120,7 +120,7 @@ $$('[data-linea]').forEach(b => b.addEventListener('click', () => {
   $('[data-calce]').open = false; // Siempre cerrado: es opcional; lo guardado ya se precargó en los campos
   abrir(mLinea);
 }));
-$$('.panel:not(dialog)').forEach(p => {
+$$('.panel:not(dialog), .prenda').forEach(p => {
   const img = $('.panel__img', p), btn = $('[data-linea]', p);
   if (img && btn) img.addEventListener('click', () => btn.click());
 });
@@ -223,7 +223,7 @@ if (!quieto.matches) {
   document.documentElement.classList.add('animar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$('.cabecera, .panel__img, .panel__texto > *, .cita__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
+    $$('.cabecera, .panel__img, .panel__texto > *, .prenda__texto, .cita__texto > *, .siguenos__grilla li, .contacto > *').forEach((el, i, todos) => {
       el.classList.add(el.matches('.panel__img, .siguenos__grilla li:has(img)') ? 'cortina' : 'aparece');
       const hermanos = [...el.parentElement.children]; el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 4) * 60}ms`);
       io.observe(el);

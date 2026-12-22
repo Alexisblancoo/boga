@@ -56,7 +56,7 @@ BOGA vende básicas de **algodón pima** y camisas **100% lino**. Hasta ahora, c
 
 ### Lo que ve el cliente
 - **Portada en movimiento** con el video del local y el logo.
-- **Materiales:** qué es el algodón pima y el lino, en dos frases.
+- **Colección:** 7 prendas reales de la sesión de fotos de BOGA (21/12/2026); la primera va grande y el resto en grilla.
 - **Colección:** las líneas de la tienda. En el celular se desliza con el dedo, como en una app.
 - **Tu selección (la bolsa):** elige línea, talla y cantidad. La bolsa se guarda en el celular aunque cierre la página.
 - **Perfil de calce:** altura, peso y cómo le gusta que le quede la ropa. Lo pone una sola vez y viaja en cada mensaje, así la tienda no tiene que preguntar la talla seis veces.

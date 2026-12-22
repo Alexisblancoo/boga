@@ -22,7 +22,7 @@ prueba('mejoras', 'barra fija: aparece con prendas, abajo y al alcance del pulga
 });
 
 prueba('mejoras', 'barra fija: se actualiza al agregar la primera prenda', { ancho: 390 }, async ({ $, css, esperar }) => {
-  $('[data-linea="Básicas de algodón pima"]').click(); await esperar(100);
+  $('[data-linea="Camisa de lino oliva"]').click(); await esperar(100);
   $('#form-linea input[name="talla"][value="M"]').checked = true;
   $('#form-linea button[value="ok"]').click(); await esperar(200);
   const b = $('[data-barra-seleccion]');

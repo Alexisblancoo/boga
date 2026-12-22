@@ -6,8 +6,8 @@ prueba('portada', 'portada: video intacto', { ancho: 390 }, ({ $ }) => {
   afirmar(v.hasAttribute('muted'), 'falta muted');
   afirmar(v.hasAttribute('loop'), 'falta loop');
   afirmar(v.hasAttribute('playsinline'), 'falta playsinline');
-  afirmar(v.getAttribute('src').endsWith('img/comienzo.mp4'), 'src: ' + v.getAttribute('src'));
-  afirmar(v.getAttribute('poster').endsWith('img/caminando.webp'), 'poster: ' + v.getAttribute('poster'));
+  afirmar(v.getAttribute('src').endsWith('img/portada.mp4'), 'src: ' + v.getAttribute('src'));
+  afirmar(v.getAttribute('poster').endsWith('img/portada.webp'), 'poster: ' + v.getAttribute('poster'));
 });
 
 prueba('portada', 'portada: celular', { ancho: 390 }, ({ $, css, caja }) => {

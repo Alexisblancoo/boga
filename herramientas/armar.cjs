@@ -46,20 +46,32 @@ function leerPlanilla(texto, existe) {
 }
 
 const FLECHA = '<svg class="flecha" viewBox="0 0 40 9" width="40" height="9" aria-hidden="true"><path d="M0 4.5H39M34 .5L39 4.5 34 8.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
-function tarjetas(prendas) {
-  return prendas.filter(p => p.disponible).map((p, i) => {
+function tarjetas(prendas, nombre = 'BOGA') {
+  const visibles = prendas.filter(p => p.disponible), grilla = visibles.length > 3; // la primera va grande y el resto en grilla
+  const armadas = visibles.map((p, i) => {
     const num = String(i + 1).padStart(2, '0'), tallas = p.tallas || [], colores = p.colores || [];
     const ficha = [['Tallas', tallas.length ? tallas.join(' · ') + ' o asesoría' : 'Te ayudamos con la tuya'], ['Color', colores.join(' · ') || 'Te lo confirmamos por mensaje'], ...Object.entries(p.extra || {})];
     if (p.precio) ficha.unshift(['Precio', 'Bs ' + String(p.precio).replace(/\B(?=(\d{3})+$)/g, '.')]);
     const img = p.foto
       ? `<img src="${esc(p.foto)}" alt="" width="720" height="1280" loading="lazy" decoding="async">`
-      : `<div class="tela muestrario">\n            <div class="muestrario__etiqueta">\n              <div>BOGA</div><div>${esc(p.tela || p.nombre)}</div><div>Muestra N.º ${num}</div>\n            </div>\n          </div>`;
+      : `<div class="tela muestrario">\n            <div class="muestrario__etiqueta">\n              <div>${esc(nombre)}</div><div>${esc(p.tela || p.nombre)}</div><div>Muestra N.º ${num}</div>\n            </div>\n          </div>`;
+    if (grilla && i) return `        <article class="prenda" id="${esc(p.id)}">
+          <div class="panel__img" aria-hidden="true">
+          ${img}
+          </div>
+          <div class="prenda__texto">
+            <p class="etiqueta">${num} · ${esc(p.etiqueta || p.tela || nombre)}</p>
+            <h3 class="prenda__nombre">${esc(p.nombre)}</h3>
+            <p class="prenda__dato">${p.precio ? esc(ficha[0][1]) : 'Precio por mensaje'}</p>
+            <button class="enlace-flecha" type="button" aria-label="Elegir talla: ${esc(p.nombre)}" data-linea="${esc(p.nombre)}" data-tallas="${esc(tallas.join('|'))}" data-colores="${esc(colores.join('|'))}">Elegir talla</button>
+          </div>
+        </article>`;
     return `      <article class="panel" id="${esc(p.id)}">
         <div class="panel__img" aria-hidden="true">
           ${img}
         </div>
         <div class="panel__texto">
-          <p class="etiqueta">${num} · ${esc(p.etiqueta || p.tela || 'BOGA')}</p>
+          <p class="etiqueta">${num} · ${esc(p.etiqueta || p.tela || nombre)}</p>
           <h3 class="nombre">${esc(p.nombre)}</h3>
 ${p.descripcion ? `          <p class="panel__desc">${esc(p.descripcion)}</p>\n` : ''}          <dl class="ficha">
 ${ficha.map(([a, b]) => `            <div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('\n')}
@@ -67,7 +79,8 @@ ${ficha.map(([a, b]) => `            <div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></
           <button class="enlace-flecha" type="button" data-linea="${esc(p.nombre)}" data-tallas="${esc(tallas.join('|'))}" data-colores="${esc(colores.join('|'))}">Armar selección ${FLECHA}</button>
         </div>
       </article>`;
-  }).join('\n');
+  });
+  return grilla ? `${armadas[0]}\n      <div class="prendas">\n${armadas.slice(1).join('\n')}\n      </div>` : armadas.join('\n');
 }
 
 function ponerEnPagina(html, cuerpo) {

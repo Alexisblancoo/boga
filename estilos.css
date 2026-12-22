@@ -568,3 +568,21 @@ html.calma .cita__foto { animation-play-state: paused; }
 @keyframes barra-seleccion-entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) { .barra-seleccion { animation: barra-seleccion-entra 200ms var(--ease-salida) both; } }
 .portada__bajada, .seccion__bajada { text-wrap: balance; }
+
+/* ---------- Prendas en grilla (más de 3): la primera grande, el resto de a 2 en celular y de a 3 en escritorio ---------- */
+.prendas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--medianil); padding-top: 32px; }
+.prenda { min-width: 0; display: flex; flex-direction: column; scroll-margin-top: calc(var(--barra-alto) + 16px); }
+.coleccion .prenda .panel__img { order: 0; padding: 0; border: 0; margin-bottom: 16px; }
+.prenda__texto { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.prenda__texto .etiqueta { margin: 0 0 8px; }
+.prenda__nombre { margin: 0 0 6px; font: 400 var(--t-material)/1.15 var(--serif); text-wrap: balance; }
+.prenda__dato { margin: 0 0 8px; color: var(--tinta); font-size: var(--t-ficha); }
+.prenda__texto .enlace-flecha { margin-top: auto; min-height: 44px; }
+@media (min-width: 1024px) { .prendas { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 48px; } }
+
+/* ---------- Galería en duotono con trama; al pasar encima vuelve el color ---------- */
+.siguenos__grilla--duotono .siguenos__celda { position: relative; }
+.siguenos__grilla--duotono img { filter: url(#duotono); }
+.siguenos__grilla--duotono .siguenos__celda:not(.siguenos__celda--texto)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, var(--bordo-fondo) 0 1px, transparent 1px 3px); opacity: .14; }
+.siguenos__grilla--duotono .siguenos__celda:hover img, .siguenos__grilla--duotono .siguenos__celda:focus-visible img { filter: none; opacity: 1; }
+.siguenos__grilla--duotono .siguenos__celda:hover::after, .siguenos__grilla--duotono .siguenos__celda:focus-visible::after { opacity: 0 !important; }

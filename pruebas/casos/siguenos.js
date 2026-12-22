@@ -5,7 +5,7 @@ prueba('siguenos', 'síguenos: lugar y celdas', { ancho: 390 }, ({ $, $$ }) => {
   igual($('#instagram').nextElementSibling.id, 'contacto', 'antes de #contacto');
   const celdas = $$('#instagram .siguenos__grilla > li');
   igual(celdas.length, 4, 'cuatro celdas');
-  const fin = ['detalle.webp', 'mesa.webp', 'polo.webp'];
+  const fin = ['ig-banco.webp', 'ig-bolso.webp', 'ig-polo.webp'];
   const imgs = $$('#instagram .siguenos__grilla img');
   igual(imgs.length, 3, 'tres fotos');
   imgs.forEach((im, i) => afirmar(im.getAttribute('src').endsWith(fin[i]), 'src ' + i + ': ' + im.getAttribute('src')));
@@ -73,4 +73,11 @@ prueba('siguenos', 'síguenos: flecha en bordó al pasar', { ancho: 390 }, async
   c.$('#instagram .cabecera__accion .flecha').style.transition = 'none';
   await c.esperar(100);
   igual(c.css('#instagram .cabecera__accion .flecha', 'color'), 'rgb(122, 34, 38)', 'color de la flecha');
+});
+
+prueba('siguenos', 'síguenos: duotono que vuelve a color', { ancho: 390 }, async (c) => {
+  await reveladas(c);
+  const [una, otra] = c.$$('#instagram .siguenos__celda img');
+  afirmar(c.$('#duotono'), 'falta el filtro'); afirmar(/duotono/.test(c.css(otra, 'filter')), 'sin duotono');
+  c.$$('#coleccion img').forEach(i => igual(c.css(i, 'filter'), 'none', 'las prendas van a color real'));
 });
